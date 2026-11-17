@@ -25,5 +25,9 @@
   "keys": {
     "auth": "../keys/auth.pub",
     "edge": "../keys/edge.pub"
+  },
+  "messenger": {
+    "http": 8083,
+    "grpc": 9083
   }
 }

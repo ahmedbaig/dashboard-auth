@@ -3,6 +3,8 @@ package grpc
 import (
 	"context"
 
+	"github.com/ahmedbaig/dashboard-auth/authkit/principal"
+
 	"github.com/ahmedbaig/dashboard-auth/api"
 	"github.com/ahmedbaig/dashboard-auth/internal/constants"
 	"github.com/ahmedbaig/dashboard-auth/internal/http/services"
@@ -18,7 +20,7 @@ func NewAuth(auth *services.AuthService, sessions *services.SessionsService, use
 }
 
 func caller(ctx context.Context) (session.Caller, error) {
-	p, err := Require(ctx)
+	p, err := principal.Require(ctx)
 	if err != nil {
 		return session.Caller{}, err
 	}
@@ -26,12 +28,12 @@ func caller(ctx context.Context) (session.Caller, error) {
 }
 
 func admin(ctx context.Context) error {
-	_, err := RequireRole(ctx, api.RoleAdmin)
+	_, err := principal.RequireRole(ctx, api.RoleAdmin)
 	return err
 }
 
 func client(ctx context.Context) session.Client {
-	return session.Client{IP: Metadata(ctx, constants.MDClientIP), UserAgent: Metadata(ctx, constants.MDUserAgent)}
+	return session.Client{IP: principal.Metadata(ctx, constants.MDClientIP), UserAgent: principal.Metadata(ctx, constants.MDUserAgent)}
 }
 
 func valid[T any](v T) (T, error) { return v, httpx.Validate(v) }
@@ -66,7 +68,7 @@ func (h *Auth) Login(ctx context.Context, req *authv1.LoginRequest) (*authv1.Log
 func (h *Auth) Refresh(ctx context.Context, req *authv1.RefreshRequest) (*authv1.RefreshResponse, error) {
 	token := req.GetRefreshToken()
 	if token == "" {
-		token = Metadata(ctx, constants.MDRefreshToken)
+		token = principal.Metadata(ctx, constants.MDRefreshToken)
 	}
 	out, err := h.auth.Refresh(ctx, token, client(ctx))
 	if err != nil {
@@ -80,7 +82,7 @@ func (h *Auth) Logout(ctx context.Context, _ *authv1.LogoutRequest) (*authv1.Log
 	if cur, err := caller(ctx); err == nil {
 		c = &cur
 	}
-	return &authv1.LogoutResponse{}, h.auth.Logout(ctx, c, Metadata(ctx, constants.MDRefreshToken))
+	return &authv1.LogoutResponse{}, h.auth.Logout(ctx, c, principal.Metadata(ctx, constants.MDRefreshToken))
 }
 
 func (h *Auth) GetSession(ctx context.Context, _ *authv1.GetSessionRequest) (*authv1.GetSessionResponse, error) {

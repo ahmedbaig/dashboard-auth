@@ -1,9 +1,9 @@
 package appctx
 
 import (
+	"github.com/ahmedbaig/dashboard-auth/authkit/tokens"
 	"github.com/ahmedbaig/dashboard-auth/internal/config"
 	"github.com/ahmedbaig/dashboard-auth/internal/constants"
-	"github.com/ahmedbaig/dashboard-auth/internal/tokens"
 )
 
 func loadKeys(c config.Config) (Keys, error) {

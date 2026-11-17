@@ -1,12 +1,11 @@
-package grpc
+package principal
 
 import (
 	"context"
 	"errors"
 	"log/slog"
 
-	"github.com/ahmedbaig/dashboard-auth/internal/constants"
-	"github.com/ahmedbaig/dashboard-auth/internal/tokens"
+	"github.com/ahmedbaig/dashboard-auth/authkit/tokens"
 	"github.com/ahmedbaig/go-backend-http"
 	"github.com/ahmedbaig/go-backend-logging"
 	"github.com/ahmedbaig/go-backend-proto/grpcx"
@@ -15,14 +14,14 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
-func WithPrincipal(ctx context.Context, p Principal) context.Context {
+func With(ctx context.Context, p Principal) context.Context {
 	ctx = types.WithUser(ctx, p.User)
 	ctx = logging.WithAttrs(ctx, slog.Int64("userId", p.User.ID), slog.String("email", p.User.Email), slog.Any("roles", p.User.Roles), slog.String("sid", p.SID))
-	return context.WithValue(ctx, principalKey{}, p)
+	return context.WithValue(ctx, key{}, p)
 }
 
 func From(ctx context.Context) (Principal, bool) {
-	p, ok := ctx.Value(principalKey{}).(Principal)
+	p, ok := ctx.Value(key{}).(Principal)
 	return p, ok
 }
 
@@ -44,16 +43,16 @@ func RequireRole(ctx context.Context, role string) (Principal, error) {
 	return p, nil
 }
 
-func Metadata(ctx context.Context, key string) string {
+func Metadata(ctx context.Context, name string) string {
 	md, _ := metadata.FromIncomingContext(ctx)
-	if v := md.Get(key); len(v) > 0 {
+	if v := md.Get(name); len(v) > 0 {
 		return v[0]
 	}
 	return ""
 }
 
-func authenticate(ctx context.Context, v *tokens.Verifier) (context.Context, error) {
-	raw := Metadata(ctx, constants.MDUserToken)
+func Authenticate(ctx context.Context, v *tokens.Verifier) (context.Context, error) {
+	raw := Metadata(ctx, MDUserToken)
 	if raw == "" {
 		return ctx, nil
 	}
@@ -64,20 +63,20 @@ func authenticate(ctx context.Context, v *tokens.Verifier) (context.Context, err
 		}
 		return ctx, httpx.E(httpx.CodeUnauthenticated)
 	}
-	return WithPrincipal(ctx, Principal{User: c.User, SID: c.SID}), nil
+	return With(ctx, Principal{User: c.User, SID: c.SID}), nil
 }
 
 func ServerOptions(v *tokens.Verifier) []grpc.ServerOption {
 	return []grpc.ServerOption{
 		grpc.ChainUnaryInterceptor(func(ctx context.Context, req any, _ *grpc.UnaryServerInfo, next grpc.UnaryHandler) (any, error) {
-			ctx, err := authenticate(ctx, v)
+			ctx, err := Authenticate(ctx, v)
 			if err != nil {
 				return nil, grpcx.ToStatus(err)
 			}
 			return next(ctx, req)
 		}),
 		grpc.ChainStreamInterceptor(func(srv any, ss grpc.ServerStream, _ *grpc.StreamServerInfo, next grpc.StreamHandler) error {
-			ctx, err := authenticate(ss.Context(), v)
+			ctx, err := Authenticate(ss.Context(), v)
 			if err != nil {
 				return grpcx.ToStatus(err)
 			}

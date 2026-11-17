@@ -1,10 +1,10 @@
 package appctx
 
 import (
+	"github.com/ahmedbaig/dashboard-auth/authkit/tokens"
 	"github.com/ahmedbaig/dashboard-auth/internal/config"
 	"github.com/ahmedbaig/dashboard-auth/internal/http/services"
 	"github.com/ahmedbaig/dashboard-auth/internal/session"
-	"github.com/ahmedbaig/dashboard-auth/internal/tokens"
 	"github.com/ahmedbaig/go-backend-db"
 	"github.com/redis/go-redis/v9"
 )

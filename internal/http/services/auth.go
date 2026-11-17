@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/ahmedbaig/dashboard-auth/api"
+	"github.com/ahmedbaig/dashboard-auth/authkit/tokens"
 	"github.com/ahmedbaig/dashboard-auth/internal/constants"
 	"github.com/ahmedbaig/dashboard-auth/internal/session"
-	"github.com/ahmedbaig/dashboard-auth/internal/tokens"
 	"github.com/ahmedbaig/go-backend-http"
 	"github.com/ahmedbaig/go-backend-logging"
 	"github.com/ahmedbaig/go-backend-types"

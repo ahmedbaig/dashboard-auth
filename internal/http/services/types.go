@@ -3,8 +3,8 @@ package services
 import (
 	"time"
 
+	"github.com/ahmedbaig/dashboard-auth/authkit/tokens"
 	"github.com/ahmedbaig/dashboard-auth/internal/session"
-	"github.com/ahmedbaig/dashboard-auth/internal/tokens"
 	dash "github.com/ahmedbaig/dashboard-db-handler/types/dashboard"
 	"github.com/ahmedbaig/go-backend-db"
 	"github.com/ahmedbaig/go-backend-types"

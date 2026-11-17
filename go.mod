@@ -53,3 +53,7 @@ require (
 )
 
 replace github.com/ahmedbaig/dashboard-auth/api => ./api
+
+require github.com/ahmedbaig/dashboard-auth/authkit v0.0.0-00010101000000-000000000000
+
+replace github.com/ahmedbaig/dashboard-auth/authkit => ./authkit

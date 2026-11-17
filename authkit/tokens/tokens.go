@@ -5,13 +5,17 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/ahmedbaig/dashboard-auth/internal/constants"
 	"github.com/ahmedbaig/go-backend-types"
 	"github.com/golang-jwt/jwt/v5"
 )
 
 func NewSigner(key Private, issuer string) *Signer {
 	return &Signer{key: key, issuer: issuer, now: time.Now}
+}
+
+func (s *Signer) WithClock(now func() time.Time) *Signer {
+	s.now = now
+	return s
 }
 
 func (s *Signer) sign(claims jwt.Claims) (string, error) {
@@ -34,13 +38,13 @@ func (s *Signer) registered(subject, audience string, ttl time.Duration) (jwt.Re
 }
 
 func (s *Signer) Access(userID, sid string, ttl time.Duration) (string, time.Time, error) {
-	rc, exp := s.registered(userID, constants.AudienceAccess, ttl)
+	rc, exp := s.registered(userID, AudienceAccess, ttl)
 	tok, err := s.sign(AccessClaims{SID: sid, RegisteredClaims: rc})
 	return tok, exp, err
 }
 
 func (s *Signer) Internal(user types.User, sid string, ttl time.Duration) (string, error) {
-	rc, _ := s.registered(strconv.FormatInt(user.ID, 10), constants.AudienceInternal, ttl)
+	rc, _ := s.registered(strconv.FormatInt(user.ID, 10), AudienceInternal, ttl)
 	return s.sign(InternalClaims{SID: sid, User: user, RegisteredClaims: rc})
 }
 
@@ -50,6 +54,11 @@ func NewVerifier(issuer string, pubs ...Public) *Verifier {
 		m[p.ID] = p
 	}
 	return &Verifier{keys: m, issuer: issuer, now: time.Now}
+}
+
+func (v *Verifier) WithClock(now func() time.Time) *Verifier {
+	v.now = now
+	return v
 }
 
 func (v *Verifier) parse(raw, audience string, claims jwt.Claims) error {
@@ -79,7 +88,7 @@ func (v *Verifier) parse(raw, audience string, claims jwt.Claims) error {
 
 func (v *Verifier) Access(raw string) (AccessClaims, error) {
 	var c AccessClaims
-	err := v.parse(raw, constants.AudienceAccess, &c)
+	err := v.parse(raw, AudienceAccess, &c)
 	if err == nil && (c.SID == "" || c.Subject == "") {
 		err = ErrInvalid
 	}
@@ -88,7 +97,7 @@ func (v *Verifier) Access(raw string) (AccessClaims, error) {
 
 func (v *Verifier) Internal(raw string) (InternalClaims, error) {
 	var c InternalClaims
-	err := v.parse(raw, constants.AudienceInternal, &c)
+	err := v.parse(raw, AudienceInternal, &c)
 	if err == nil && (c.SID == "" || c.User.ID == 0) {
 		err = ErrInvalid
 	}

@@ -5,6 +5,8 @@ import (
 	"log/slog"
 	"net"
 
+	"github.com/ahmedbaig/dashboard-auth/authkit/principal"
+
 	"github.com/ahmedbaig/dashboard-auth/internal/appctx"
 	"github.com/ahmedbaig/dashboard-auth/internal/constants"
 	authv1 "github.com/ahmedbaig/dashboard-auth/proto/gen/go/dashboard/auth/v1"
@@ -17,7 +19,7 @@ func New(ctx *appctx.Context) *Server {
 		Logger:        ctx.Log,
 		ServiceTokens: []string{ctx.Config.Shared.ServiceToken},
 		Reflection:    ctx.Config.App.Reflection(),
-		Extra:         ServerOptions(ctx.Keys.Edge),
+		Extra:         principal.ServerOptions(ctx.Keys.Edge),
 	})
 	authv1.RegisterAuthServiceServer(srv, NewAuth(ctx.Services.Auth, ctx.Services.Sessions, ctx.Services.Users))
 	srv.MarkServing(authv1.AuthService_ServiceDesc.ServiceName)
