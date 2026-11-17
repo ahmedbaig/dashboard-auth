@@ -2,12 +2,13 @@ package grpc
 
 import (
 	"context"
+	"net/netip"
 
 	"github.com/ahmedbaig/dashboard-auth/authkit/principal"
 
 	"github.com/ahmedbaig/dashboard-auth/api"
+	"github.com/ahmedbaig/dashboard-auth/internal/appctx"
 	"github.com/ahmedbaig/dashboard-auth/internal/constants"
-	"github.com/ahmedbaig/dashboard-auth/internal/http/services"
 	"github.com/ahmedbaig/dashboard-auth/internal/session"
 	authv1 "github.com/ahmedbaig/dashboard-auth/proto/gen/go/dashboard/auth/v1"
 	"github.com/ahmedbaig/go-backend-http"
@@ -15,8 +16,8 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-func NewAuth(auth *services.AuthService, sessions *services.SessionsService, users *services.UsersService) *Auth {
-	return &Auth{auth: auth, sessions: sessions, users: users}
+func NewAuth(s appctx.Services) *Auth {
+	return &Auth{auth: s.Auth, sessions: s.Sessions, users: s.Users, microsoft: s.Microsoft, passkeys: s.Passkeys}
 }
 
 func caller(ctx context.Context) (session.Caller, error) {
@@ -30,6 +31,27 @@ func caller(ctx context.Context) (session.Caller, error) {
 func admin(ctx context.Context) error {
 	_, err := principal.RequireRole(ctx, api.RoleAdmin)
 	return err
+}
+
+func loopback(ip string) bool {
+	a, err := netip.ParseAddr(ip)
+	return err == nil && a.IsLoopback()
+}
+
+func (h *Auth) adminOrBootstrap(ctx context.Context, action string) error {
+	err := admin(ctx)
+	if err == nil || !loopback(client(ctx).IP) {
+		return err
+	}
+	open, berr := h.users.BootstrapOpen(ctx)
+	if berr != nil {
+		return berr
+	}
+	if !open {
+		return err
+	}
+	httpx.LoggerFrom(ctx).WarnContext(ctx, "bootstrap: no admin exists yet, allowing "+action+" from loopback")
+	return nil
 }
 
 func client(ctx context.Context) session.Client {
@@ -153,7 +175,7 @@ func (h *Auth) ChangePassword(ctx context.Context, req *authv1.ChangePasswordReq
 }
 
 func (h *Auth) CreateUser(ctx context.Context, req *authv1.CreateUserRequest) (*authv1.CreateUserResponse, error) {
-	if err := admin(ctx); err != nil {
+	if err := h.adminOrBootstrap(ctx, "CreateUser"); err != nil {
 		return nil, err
 	}
 	in, err := valid(api.CreateUserRequest{Email: req.GetEmail(), Name: req.GetName(), Password: req.GetPassword(), Roles: req.GetRoles(), Features: req.GetFeatures()})
@@ -168,7 +190,7 @@ func (h *Auth) CreateUser(ctx context.Context, req *authv1.CreateUserRequest) (*
 }
 
 func (h *Auth) SetUserAccess(ctx context.Context, req *authv1.SetUserAccessRequest) (*authv1.SetUserAccessResponse, error) {
-	if err := admin(ctx); err != nil {
+	if err := h.adminOrBootstrap(ctx, "SetUserAccess"); err != nil {
 		return nil, err
 	}
 	in, err := valid(api.SetUserAccessRequest{UserID: req.GetUserId(), Roles: req.GetRoles(), Features: req.GetFeatures()})

@@ -21,3 +21,11 @@ type Users struct {
 }
 
 type createdUser struct{ api.UserResponse }
+
+type Passkeys struct {
+	svc *services.PasskeysService
+}
+
+type Identities struct {
+	svc *services.MicrosoftService
+}

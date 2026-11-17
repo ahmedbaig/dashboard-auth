@@ -103,6 +103,115 @@ type SetUserAccessResponse struct {
 	SessionsUpdated int        `json:"sessionsUpdated"`
 }
 
+type Identity struct {
+	ID         int64      `json:"id"`
+	Provider   string     `json:"provider"`
+	Email      string     `json:"email"`
+	CreatedAt  time.Time  `json:"createdAt"`
+	LastUsedAt *time.Time `json:"lastUsedAt,omitempty"`
+}
+
+type ListIdentitiesResponse struct {
+	Identities []Identity `json:"identities"`
+}
+
+type IDRequest struct {
+	ID int64 `path:"id" json:"-" validate:"required,min=1"`
+}
+
+type MicrosoftStart struct {
+	AuthorizeURL string `json:"authorizeUrl"`
+}
+
+type MicrosoftLogin struct {
+	LoginResponse
+	ReturnTo string `json:"returnTo"`
+}
+
+type Passkey struct {
+	ID         int64      `json:"id"`
+	Name       string     `json:"name"`
+	CreatedAt  time.Time  `json:"createdAt"`
+	LastUsedAt *time.Time `json:"lastUsedAt,omitempty"`
+}
+
+type PasskeyOptions struct {
+	Options map[string]any `json:"options"`
+}
+
+type FinishPasskeyRegistrationRequest struct {
+	Name       string         `json:"name" validate:"max=64"`
+	Credential map[string]any `json:"credential" validate:"required"`
+}
+
+type PasskeyResponse struct {
+	Passkey Passkey `json:"passkey"`
+}
+
+type BeginPasskeyLoginResponse struct {
+	FlowID  string         `json:"flowId"`
+	Options map[string]any `json:"options"`
+}
+
+type FinishPasskeyLoginRequest struct {
+	FlowID     string         `json:"flowId" validate:"required,max=128"`
+	Credential map[string]any `json:"credential" validate:"required"`
+}
+
+type ListPasskeysResponse struct {
+	Passkeys []Passkey `json:"passkeys"`
+}
+
+type RenamePasskeyRequest struct {
+	ID   int64  `path:"id" json:"-" validate:"required,min=1"`
+	Name string `json:"name" validate:"required,max=64"`
+}
+
+type UserDetail struct {
+	User        types.User `json:"user"`
+	Disabled    bool       `json:"disabled"`
+	CreatedAt   time.Time  `json:"createdAt"`
+	LastLoginAt *time.Time `json:"lastLoginAt,omitempty"`
+}
+
+type ListUsersRequest struct {
+	Query    string `query:"query" json:"-" validate:"max=254"`
+	Page     int    `query:"page" json:"-" validate:"min=0,max=100000"`
+	PageSize int    `query:"pageSize" json:"-" validate:"min=0,max=100"`
+}
+
+type ListUsersResponse struct {
+	Users    []UserDetail `json:"users"`
+	Total    int64        `json:"total"`
+	Page     int          `json:"page"`
+	PageSize int          `json:"pageSize"`
+}
+
+type UserIDRequest struct {
+	UserID int64 `path:"userId" json:"-" validate:"required,min=1"`
+}
+
+type GetUserResponse struct {
+	User         UserDetail `json:"user"`
+	LiveSessions int        `json:"liveSessions"`
+	Passkeys     int        `json:"passkeys"`
+	Identities   []Identity `json:"identities"`
+}
+
+type SetUserDisabledRequest struct {
+	UserID   int64 `path:"userId" json:"-" validate:"required,min=1"`
+	Disabled bool  `json:"disabled"`
+}
+
+type SetUserDisabledResponse struct {
+	User            UserDetail `json:"user"`
+	SessionsRevoked int        `json:"sessionsRevoked"`
+}
+
+type ListUserSessionsResponse struct {
+	Sessions []Session `json:"sessions"`
+}
+
 type InfoResponse struct {
 	Name        string `json:"name"`
 	Version     string `json:"version"`

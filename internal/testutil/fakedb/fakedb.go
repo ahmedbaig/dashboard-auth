@@ -5,6 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
 
 	"github.com/ahmedbaig/go-backend-db"
 )
@@ -15,7 +20,14 @@ func New() *DB {
 	return &DB{
 		tables: map[string][]row{},
 		nextID: map[string]int64{},
-		unique: map[string][]string{"users": {"email"}, "password_credentials": {"user_id"}},
+		unique: map[string][][]string{
+			"users":                 {{"email"}},
+			"password_credentials":  {{"user_id"}},
+			"auth_identities":       {{"provider", "subject"}},
+			"auth_passkeys":         {{"credential_id"}},
+			"auth_webauthn_handles": {{"user_id"}, {"handle"}},
+		},
+		serial: map[string]bool{"users": true, "auth_identities": true, "auth_passkeys": true},
 	}
 }
 
@@ -40,19 +52,104 @@ func normalize(v any) any {
 	return out
 }
 
-func eqWhere(w db.Where) (map[string]any, error) {
-	if len(w.And) > 0 || len(w.Or) > 0 || w.Not != nil {
-		return nil, errUnsupported
-	}
-	out := map[string]any{}
-	for f, c := range w.Fields {
-		v, ok := c[db.OpEq]
-		if !ok || len(c) != 1 {
-			return nil, fmt.Errorf("%w: %s", errUnsupported, f)
+func condition(val any, c db.Condition) (bool, error) {
+	got := fmt.Sprint(val)
+	for op, raw := range c {
+		want := fmt.Sprint(normalize(raw))
+		var ok bool
+		switch op {
+		case db.OpEq:
+			ok = got == want
+		case db.OpNe:
+			ok = got != want
+		case db.OpContains:
+			ok = strings.Contains(got, want)
+		case db.OpStartsWith:
+			ok = strings.HasPrefix(got, want)
+		default:
+			return false, fmt.Errorf("%w: %s", errUnsupported, op)
 		}
-		out[f] = normalize(v)
+		if !ok {
+			return false, nil
+		}
+	}
+	return true, nil
+}
+
+func match(r row, w db.Where) (bool, error) {
+	if w.Not != nil {
+		return false, errUnsupported
+	}
+	for f, c := range w.Fields {
+		ok, err := condition(r[f], c)
+		if err != nil || !ok {
+			return false, err
+		}
+	}
+	for _, sub := range w.And {
+		ok, err := match(r, sub)
+		if err != nil || !ok {
+			return false, err
+		}
+	}
+	if len(w.Or) == 0 {
+		return true, nil
+	}
+	for _, sub := range w.Or {
+		ok, err := match(r, sub)
+		if err != nil {
+			return false, err
+		}
+		if ok {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func filter(rows []row, w db.Where) ([]row, error) {
+	out := []row{}
+	for _, r := range rows {
+		ok, err := match(r, w)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			out = append(out, r)
+		}
 	}
 	return out, nil
+}
+
+func page(rows []row, p db.Params) []row {
+	if len(p.OrderBy) > 0 {
+		o := p.OrderBy[0]
+		sort.SliceStable(rows, func(i, j int) bool {
+			a, b := fmt.Sprint(rows[i][o.Field]), fmt.Sprint(rows[j][o.Field])
+			if x, err := strconv.ParseFloat(a, 64); err == nil {
+				if y, err := strconv.ParseFloat(b, 64); err == nil {
+					if o.Direction == db.Desc {
+						return x > y
+					}
+					return x < y
+				}
+			}
+			if o.Direction == db.Desc {
+				return a > b
+			}
+			return a < b
+		})
+	}
+	if p.Skip > 0 {
+		if p.Skip >= len(rows) {
+			return []row{}
+		}
+		rows = rows[p.Skip:]
+	}
+	if p.Take != nil && *p.Take < len(rows) {
+		rows = rows[:*p.Take]
+	}
+	return rows
 }
 
 func matches(r row, where map[string]any) bool {
@@ -87,15 +184,22 @@ func counted(n int) db.Result {
 }
 
 func (d *DB) insert(table string, r row) (row, error) {
-	for _, f := range d.unique[table] {
+	for _, group := range d.unique[table] {
 		for _, existing := range d.tables[table] {
-			if fmt.Sprint(existing[f]) == fmt.Sprint(r[f]) {
+			same := true
+			for _, f := range group {
+				if fmt.Sprint(existing[f]) != fmt.Sprint(r[f]) {
+					same = false
+					break
+				}
+			}
+			if same {
 				return nil, db.ErrConflict
 			}
 		}
 	}
 	if id, ok := r["id"]; !ok || id == nil || fmt.Sprint(id) == "0" {
-		if table == "users" {
+		if d.serial[table] {
 			d.nextID[table]++
 			r["id"] = float64(d.nextID[table])
 		}
@@ -105,35 +209,22 @@ func (d *DB) insert(table string, r row) (row, error) {
 }
 
 func (d *DB) query(q db.Query) (db.Result, error) {
-	where, err := eqWhere(q.Params.Where)
+	rows := d.tables[q.Service]
+	hits, err := filter(rows, q.Params.Where)
 	if err != nil {
 		return db.Result{}, err
 	}
-	rows := d.tables[q.Service]
 	switch q.Method {
 	case db.FindOne, db.FindFirst:
-		for _, r := range rows {
-			if matches(r, where) {
-				return result(r)
-			}
+		hits = page(hits, db.Params{OrderBy: q.Params.OrderBy})
+		if len(hits) == 0 {
+			return db.Result{}, db.ErrNotFound
 		}
-		return db.Result{}, db.ErrNotFound
+		return result(hits[0])
 	case db.FindMany:
-		out := []row{}
-		for _, r := range rows {
-			if matches(r, where) {
-				out = append(out, r)
-			}
-		}
-		return result(out)
+		return result(page(hits, q.Params))
 	case db.Count:
-		n := 0
-		for _, r := range rows {
-			if matches(r, where) {
-				n++
-			}
-		}
-		return counted(n), nil
+		return counted(len(hits)), nil
 	case db.Create, db.CreateMany:
 		in, err := decodeRows(q.Params.Data)
 		if err != nil {
@@ -154,15 +245,24 @@ func (d *DB) query(q db.Query) (db.Result, error) {
 		if err := json.Unmarshal(q.Params.Data, &changes); err != nil {
 			return db.Result{}, err
 		}
-		for _, r := range rows {
-			if matches(r, where) {
-				for k, v := range changes {
-					r[k] = v
-				}
-				return result(r)
+		if len(hits) == 0 {
+			return db.Result{}, db.ErrNotFound
+		}
+		for k, v := range changes {
+			hits[0][k] = v
+		}
+		return result(hits[0])
+	case db.UpdateMany:
+		var changes row
+		if err := json.Unmarshal(q.Params.Data, &changes); err != nil {
+			return db.Result{}, err
+		}
+		for _, r := range hits {
+			for k, v := range changes {
+				r[k] = v
 			}
 		}
-		return db.Result{}, db.ErrNotFound
+		return counted(len(hits)), nil
 	case db.Upsert:
 		var create, changes row
 		if err := json.Unmarshal(q.Params.Create, &create); err != nil {
@@ -188,18 +288,24 @@ func (d *DB) query(q db.Query) (db.Result, error) {
 			return db.Result{}, err
 		}
 		return result(r)
-	case db.DeleteMany:
+	case db.Delete, db.DeleteMany:
+		if q.Method == db.Delete && len(hits) == 0 {
+			return db.Result{}, db.ErrNotFound
+		}
+		if q.Method == db.Delete {
+			hits = hits[:1]
+		}
 		kept := rows[:0:0]
-		n := 0
 		for _, r := range rows {
-			if matches(r, where) {
-				n++
-				continue
+			if !slices.ContainsFunc(hits, func(h row) bool { return sameRow(h, r) }) {
+				kept = append(kept, r)
 			}
-			kept = append(kept, r)
 		}
 		d.tables[q.Service] = kept
-		return counted(n), nil
+		if q.Method == db.Delete {
+			return result(hits[0])
+		}
+		return counted(len(hits)), nil
 	}
 	return db.Result{}, fmt.Errorf("%w: %s", errUnsupported, q.Method)
 }
@@ -241,3 +347,5 @@ func (d *DB) Track(context.Context, string, db.TrackRequest) (db.TrackResult, er
 func (d *DB) DAU(context.Context, string, string, string) ([]db.DAUPoint, error) {
 	return nil, errUnsupported
 }
+
+func sameRow(a, b row) bool { return reflect.ValueOf(a).Pointer() == reflect.ValueOf(b).Pointer() }

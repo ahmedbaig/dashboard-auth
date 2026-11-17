@@ -47,6 +47,22 @@ type Jobs struct {
 	CapabilitiesEvery cfg.Duration `json:"capabilitiesEvery"`
 }
 
+type Microsoft struct {
+	Enabled      bool   `json:"enabled"`
+	ClientID     string `json:"clientId" validate:"required_if=Enabled true"`
+	ClientSecret string `json:"clientSecret"`
+	RedirectURL  string `json:"redirectUrl" validate:"required_if=Enabled true,omitempty,url"`
+	Authority    string `json:"authority" validate:"omitempty,url"`
+	Issuer       string `json:"issuer" validate:"omitempty,url"`
+}
+
+type Passkeys struct {
+	Enabled bool     `json:"enabled"`
+	RPID    string   `json:"rpId" validate:"required_if=Enabled true"`
+	RPName  string   `json:"rpName"`
+	Origins []string `json:"origins" validate:"required_if=Enabled true,dive,url"`
+}
+
 type App struct {
 	Version           string       `json:"version" validate:"required"`
 	Host              string       `json:"host"`
@@ -63,6 +79,8 @@ type App struct {
 	DBHandler         DBHandler    `json:"dbHandler"`
 	Jobs              Jobs         `json:"jobs"`
 	HTTPAPI           bool         `json:"httpApi"`
+	Microsoft         Microsoft    `json:"microsoft"`
+	Passkeys          Passkeys     `json:"passkeys"`
 }
 
 type Config struct {

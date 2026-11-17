@@ -31,6 +31,8 @@ func NewUsersService(c *db.Client, sessions *SessionsService, o UsersOptions) *U
 		creds:    dash.PasswordCredentialService(c),
 		roles:    dash.UserRoleService(c),
 		features: dash.UserFeatureService(c),
+		idents:   dash.AuthIdentityService(c),
+		keys:     dash.AuthPasskeyService(c),
 		sessions: sessions,
 		o:        o,
 	}
@@ -41,6 +43,8 @@ var (
 	cf = dash.PasswordCredentialFields
 	rf = dash.UserRoleFields
 	ff = dash.UserFeatureFields
+	af = dash.AuthIdentityFields
+	pf = dash.AuthPasskeyFields
 )
 
 func NormalizeEmail(email string) string {

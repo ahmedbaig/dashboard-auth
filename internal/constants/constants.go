@@ -17,14 +17,11 @@ const (
 )
 
 const (
-	AudienceAccess      = "dashboard"
-	AudienceInternal    = "dashboard-internal"
 	BearerPrefix        = "Bearer "
 	HeaderAuthorization = "Authorization"
 )
 
 const (
-	MDUserToken    = "x-user-token"
 	MDRefreshToken = "x-refresh-token"
 	MDClientIP     = "x-client-ip"
 	MDUserAgent    = "x-user-agent"
@@ -52,6 +49,39 @@ const (
 	KeyLoginFail   = "login:fail:"
 	KeyUserSession = ":sessions"
 	KeyUserHistory = ":history"
+	KeyOIDCState   = "oidc:"
+	KeyPasskeyReg  = "passkey:register:"
+	KeyPasskeyAuth = "passkey:login:"
+)
+
+const (
+	ProviderMicrosoft       = "microsoft"
+	MicrosoftAuthority      = "https://login.microsoftonline.com/consumers"
+	MicrosoftConsumerTenant = "9188040d-6c67-4c5b-b112-36a304b66dad"
+	MicrosoftIssuer         = "https://login.microsoftonline.com/" + MicrosoftConsumerTenant + "/v2.0"
+	MicrosoftAuthorizePath  = "/oauth2/v2.0/authorize"
+	MicrosoftTokenPath      = "/oauth2/v2.0/token"
+	MicrosoftKeysPath       = "/discovery/v2.0/keys"
+	OIDCStateTTL            = 10 * time.Minute
+	OIDCTimeout             = 15 * time.Second
+)
+
+const (
+	PasskeyChallengeTTL = 5 * time.Minute
+	PasskeyHandleBytes  = 32
+	PasskeyNameMax      = 64
+	PasskeyDefaultName  = "Passkey"
+)
+
+const (
+	UsersPageSize    = 25
+	UsersPageSizeMax = 100
+)
+
+const (
+	MethodPassword  = "password"
+	MethodMicrosoft = "microsoft"
+	MethodPasskey   = "passkey"
 )
 
 const (

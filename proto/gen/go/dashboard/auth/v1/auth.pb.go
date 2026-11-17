@@ -11,6 +11,7 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	structpb "google.golang.org/protobuf/types/known/structpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -1280,11 +1281,1743 @@ func (x *SetUserAccessResponse) GetSessionsUpdated() int32 {
 	return 0
 }
 
+type StartMicrosoftLoginRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReturnTo      string                 `protobuf:"bytes,1,opt,name=return_to,json=returnTo,proto3" json:"return_to,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartMicrosoftLoginRequest) Reset() {
+	*x = StartMicrosoftLoginRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartMicrosoftLoginRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartMicrosoftLoginRequest) ProtoMessage() {}
+
+func (x *StartMicrosoftLoginRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartMicrosoftLoginRequest.ProtoReflect.Descriptor instead.
+func (*StartMicrosoftLoginRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *StartMicrosoftLoginRequest) GetReturnTo() string {
+	if x != nil {
+		return x.ReturnTo
+	}
+	return ""
+}
+
+type StartMicrosoftLoginResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AuthorizeUrl  string                 `protobuf:"bytes,1,opt,name=authorize_url,json=authorizeUrl,proto3" json:"authorize_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartMicrosoftLoginResponse) Reset() {
+	*x = StartMicrosoftLoginResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartMicrosoftLoginResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartMicrosoftLoginResponse) ProtoMessage() {}
+
+func (x *StartMicrosoftLoginResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartMicrosoftLoginResponse.ProtoReflect.Descriptor instead.
+func (*StartMicrosoftLoginResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *StartMicrosoftLoginResponse) GetAuthorizeUrl() string {
+	if x != nil {
+		return x.AuthorizeUrl
+	}
+	return ""
+}
+
+type CompleteMicrosoftLoginRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteMicrosoftLoginRequest) Reset() {
+	*x = CompleteMicrosoftLoginRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteMicrosoftLoginRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteMicrosoftLoginRequest) ProtoMessage() {}
+
+func (x *CompleteMicrosoftLoginRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteMicrosoftLoginRequest.ProtoReflect.Descriptor instead.
+func (*CompleteMicrosoftLoginRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *CompleteMicrosoftLoginRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *CompleteMicrosoftLoginRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+type CompleteMicrosoftLoginResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Session       *Session               `protobuf:"bytes,2,opt,name=session,proto3" json:"session,omitempty"`
+	Tokens        *Tokens                `protobuf:"bytes,3,opt,name=tokens,proto3" json:"tokens,omitempty"`
+	ReturnTo      string                 `protobuf:"bytes,4,opt,name=return_to,json=returnTo,proto3" json:"return_to,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteMicrosoftLoginResponse) Reset() {
+	*x = CompleteMicrosoftLoginResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteMicrosoftLoginResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteMicrosoftLoginResponse) ProtoMessage() {}
+
+func (x *CompleteMicrosoftLoginResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteMicrosoftLoginResponse.ProtoReflect.Descriptor instead.
+func (*CompleteMicrosoftLoginResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *CompleteMicrosoftLoginResponse) GetUser() *User {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *CompleteMicrosoftLoginResponse) GetSession() *Session {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+func (x *CompleteMicrosoftLoginResponse) GetTokens() *Tokens {
+	if x != nil {
+		return x.Tokens
+	}
+	return nil
+}
+
+func (x *CompleteMicrosoftLoginResponse) GetReturnTo() string {
+	if x != nil {
+		return x.ReturnTo
+	}
+	return ""
+}
+
+type Identity struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LastUsedAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Identity) Reset() {
+	*x = Identity{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Identity) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Identity) ProtoMessage() {}
+
+func (x *Identity) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Identity.ProtoReflect.Descriptor instead.
+func (*Identity) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *Identity) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Identity) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *Identity) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *Identity) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Identity) GetLastUsedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUsedAt
+	}
+	return nil
+}
+
+type ListIdentitiesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListIdentitiesRequest) Reset() {
+	*x = ListIdentitiesRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIdentitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIdentitiesRequest) ProtoMessage() {}
+
+func (x *ListIdentitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIdentitiesRequest.ProtoReflect.Descriptor instead.
+func (*ListIdentitiesRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{29}
+}
+
+type ListIdentitiesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Identities    []*Identity            `protobuf:"bytes,1,rep,name=identities,proto3" json:"identities,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListIdentitiesResponse) Reset() {
+	*x = ListIdentitiesResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIdentitiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIdentitiesResponse) ProtoMessage() {}
+
+func (x *ListIdentitiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIdentitiesResponse.ProtoReflect.Descriptor instead.
+func (*ListIdentitiesResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ListIdentitiesResponse) GetIdentities() []*Identity {
+	if x != nil {
+		return x.Identities
+	}
+	return nil
+}
+
+type DeleteIdentityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIdentityRequest) Reset() {
+	*x = DeleteIdentityRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIdentityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIdentityRequest) ProtoMessage() {}
+
+func (x *DeleteIdentityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIdentityRequest.ProtoReflect.Descriptor instead.
+func (*DeleteIdentityRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *DeleteIdentityRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type DeleteIdentityResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteIdentityResponse) Reset() {
+	*x = DeleteIdentityResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIdentityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIdentityResponse) ProtoMessage() {}
+
+func (x *DeleteIdentityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteIdentityResponse.ProtoReflect.Descriptor instead.
+func (*DeleteIdentityResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{32}
+}
+
+type Passkey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LastUsedAt    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Passkey) Reset() {
+	*x = Passkey{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Passkey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Passkey) ProtoMessage() {}
+
+func (x *Passkey) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Passkey.ProtoReflect.Descriptor instead.
+func (*Passkey) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *Passkey) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Passkey) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Passkey) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Passkey) GetLastUsedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUsedAt
+	}
+	return nil
+}
+
+type BeginPasskeyRegistrationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyRegistrationRequest) Reset() {
+	*x = BeginPasskeyRegistrationRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyRegistrationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyRegistrationRequest) ProtoMessage() {}
+
+func (x *BeginPasskeyRegistrationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyRegistrationRequest.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyRegistrationRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{34}
+}
+
+type BeginPasskeyRegistrationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Options       *structpb.Struct       `protobuf:"bytes,1,opt,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyRegistrationResponse) Reset() {
+	*x = BeginPasskeyRegistrationResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyRegistrationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyRegistrationResponse) ProtoMessage() {}
+
+func (x *BeginPasskeyRegistrationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyRegistrationResponse.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyRegistrationResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *BeginPasskeyRegistrationResponse) GetOptions() *structpb.Struct {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type FinishPasskeyRegistrationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Credential    *structpb.Struct       `protobuf:"bytes,2,opt,name=credential,proto3" json:"credential,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyRegistrationRequest) Reset() {
+	*x = FinishPasskeyRegistrationRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyRegistrationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyRegistrationRequest) ProtoMessage() {}
+
+func (x *FinishPasskeyRegistrationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyRegistrationRequest.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyRegistrationRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *FinishPasskeyRegistrationRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *FinishPasskeyRegistrationRequest) GetCredential() *structpb.Struct {
+	if x != nil {
+		return x.Credential
+	}
+	return nil
+}
+
+type FinishPasskeyRegistrationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Passkey       *Passkey               `protobuf:"bytes,1,opt,name=passkey,proto3" json:"passkey,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyRegistrationResponse) Reset() {
+	*x = FinishPasskeyRegistrationResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyRegistrationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyRegistrationResponse) ProtoMessage() {}
+
+func (x *FinishPasskeyRegistrationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyRegistrationResponse.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyRegistrationResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *FinishPasskeyRegistrationResponse) GetPasskey() *Passkey {
+	if x != nil {
+		return x.Passkey
+	}
+	return nil
+}
+
+type BeginPasskeyLoginRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyLoginRequest) Reset() {
+	*x = BeginPasskeyLoginRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyLoginRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyLoginRequest) ProtoMessage() {}
+
+func (x *BeginPasskeyLoginRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyLoginRequest.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyLoginRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{38}
+}
+
+type BeginPasskeyLoginResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FlowId        string                 `protobuf:"bytes,1,opt,name=flow_id,json=flowId,proto3" json:"flow_id,omitempty"`
+	Options       *structpb.Struct       `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyLoginResponse) Reset() {
+	*x = BeginPasskeyLoginResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyLoginResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyLoginResponse) ProtoMessage() {}
+
+func (x *BeginPasskeyLoginResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyLoginResponse.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyLoginResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *BeginPasskeyLoginResponse) GetFlowId() string {
+	if x != nil {
+		return x.FlowId
+	}
+	return ""
+}
+
+func (x *BeginPasskeyLoginResponse) GetOptions() *structpb.Struct {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+type FinishPasskeyLoginRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FlowId        string                 `protobuf:"bytes,1,opt,name=flow_id,json=flowId,proto3" json:"flow_id,omitempty"`
+	Credential    *structpb.Struct       `protobuf:"bytes,2,opt,name=credential,proto3" json:"credential,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyLoginRequest) Reset() {
+	*x = FinishPasskeyLoginRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyLoginRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyLoginRequest) ProtoMessage() {}
+
+func (x *FinishPasskeyLoginRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyLoginRequest.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyLoginRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *FinishPasskeyLoginRequest) GetFlowId() string {
+	if x != nil {
+		return x.FlowId
+	}
+	return ""
+}
+
+func (x *FinishPasskeyLoginRequest) GetCredential() *structpb.Struct {
+	if x != nil {
+		return x.Credential
+	}
+	return nil
+}
+
+type FinishPasskeyLoginResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Session       *Session               `protobuf:"bytes,2,opt,name=session,proto3" json:"session,omitempty"`
+	Tokens        *Tokens                `protobuf:"bytes,3,opt,name=tokens,proto3" json:"tokens,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyLoginResponse) Reset() {
+	*x = FinishPasskeyLoginResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyLoginResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyLoginResponse) ProtoMessage() {}
+
+func (x *FinishPasskeyLoginResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyLoginResponse.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyLoginResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *FinishPasskeyLoginResponse) GetUser() *User {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *FinishPasskeyLoginResponse) GetSession() *Session {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+func (x *FinishPasskeyLoginResponse) GetTokens() *Tokens {
+	if x != nil {
+		return x.Tokens
+	}
+	return nil
+}
+
+type ListPasskeysRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPasskeysRequest) Reset() {
+	*x = ListPasskeysRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPasskeysRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPasskeysRequest) ProtoMessage() {}
+
+func (x *ListPasskeysRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPasskeysRequest.ProtoReflect.Descriptor instead.
+func (*ListPasskeysRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{42}
+}
+
+type ListPasskeysResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Passkeys      []*Passkey             `protobuf:"bytes,1,rep,name=passkeys,proto3" json:"passkeys,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPasskeysResponse) Reset() {
+	*x = ListPasskeysResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPasskeysResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPasskeysResponse) ProtoMessage() {}
+
+func (x *ListPasskeysResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPasskeysResponse.ProtoReflect.Descriptor instead.
+func (*ListPasskeysResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ListPasskeysResponse) GetPasskeys() []*Passkey {
+	if x != nil {
+		return x.Passkeys
+	}
+	return nil
+}
+
+type RenamePasskeyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenamePasskeyRequest) Reset() {
+	*x = RenamePasskeyRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenamePasskeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenamePasskeyRequest) ProtoMessage() {}
+
+func (x *RenamePasskeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenamePasskeyRequest.ProtoReflect.Descriptor instead.
+func (*RenamePasskeyRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *RenamePasskeyRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *RenamePasskeyRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type RenamePasskeyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Passkey       *Passkey               `protobuf:"bytes,1,opt,name=passkey,proto3" json:"passkey,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenamePasskeyResponse) Reset() {
+	*x = RenamePasskeyResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenamePasskeyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenamePasskeyResponse) ProtoMessage() {}
+
+func (x *RenamePasskeyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenamePasskeyResponse.ProtoReflect.Descriptor instead.
+func (*RenamePasskeyResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *RenamePasskeyResponse) GetPasskey() *Passkey {
+	if x != nil {
+		return x.Passkey
+	}
+	return nil
+}
+
+type DeletePasskeyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePasskeyRequest) Reset() {
+	*x = DeletePasskeyRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePasskeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePasskeyRequest) ProtoMessage() {}
+
+func (x *DeletePasskeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePasskeyRequest.ProtoReflect.Descriptor instead.
+func (*DeletePasskeyRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *DeletePasskeyRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type DeletePasskeyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeletePasskeyResponse) Reset() {
+	*x = DeletePasskeyResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePasskeyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePasskeyResponse) ProtoMessage() {}
+
+func (x *DeletePasskeyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePasskeyResponse.ProtoReflect.Descriptor instead.
+func (*DeletePasskeyResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{47}
+}
+
+type UserDetail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Disabled      bool                   `protobuf:"varint,2,opt,name=disabled,proto3" json:"disabled,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LastLoginAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=last_login_at,json=lastLoginAt,proto3" json:"last_login_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserDetail) Reset() {
+	*x = UserDetail{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserDetail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserDetail) ProtoMessage() {}
+
+func (x *UserDetail) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserDetail.ProtoReflect.Descriptor instead.
+func (*UserDetail) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *UserDetail) GetUser() *User {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *UserDetail) GetDisabled() bool {
+	if x != nil {
+		return x.Disabled
+	}
+	return false
+}
+
+func (x *UserDetail) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *UserDetail) GetLastLoginAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastLoginAt
+	}
+	return nil
+}
+
+type ListUsersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUsersRequest) Reset() {
+	*x = ListUsersRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUsersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUsersRequest) ProtoMessage() {}
+
+func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUsersRequest.ProtoReflect.Descriptor instead.
+func (*ListUsersRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *ListUsersRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *ListUsersRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListUsersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListUsersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Users         []*UserDetail          `protobuf:"bytes,1,rep,name=users,proto3" json:"users,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUsersResponse) Reset() {
+	*x = ListUsersResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUsersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUsersResponse) ProtoMessage() {}
+
+func (x *ListUsersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUsersResponse.ProtoReflect.Descriptor instead.
+func (*ListUsersResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ListUsersResponse) GetUsers() []*UserDetail {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
+func (x *ListUsersResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListUsersResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListUsersResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type GetUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserRequest) Reset() {
+	*x = GetUserRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserRequest) ProtoMessage() {}
+
+func (x *GetUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserRequest.ProtoReflect.Descriptor instead.
+func (*GetUserRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *GetUserRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type GetUserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *UserDetail            `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	LiveSessions  int32                  `protobuf:"varint,2,opt,name=live_sessions,json=liveSessions,proto3" json:"live_sessions,omitempty"`
+	Passkeys      int32                  `protobuf:"varint,3,opt,name=passkeys,proto3" json:"passkeys,omitempty"`
+	Identities    []*Identity            `protobuf:"bytes,4,rep,name=identities,proto3" json:"identities,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserResponse) Reset() {
+	*x = GetUserResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserResponse) ProtoMessage() {}
+
+func (x *GetUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserResponse.ProtoReflect.Descriptor instead.
+func (*GetUserResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *GetUserResponse) GetUser() *UserDetail {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *GetUserResponse) GetLiveSessions() int32 {
+	if x != nil {
+		return x.LiveSessions
+	}
+	return 0
+}
+
+func (x *GetUserResponse) GetPasskeys() int32 {
+	if x != nil {
+		return x.Passkeys
+	}
+	return 0
+}
+
+func (x *GetUserResponse) GetIdentities() []*Identity {
+	if x != nil {
+		return x.Identities
+	}
+	return nil
+}
+
+type SetUserDisabledRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Disabled      bool                   `protobuf:"varint,2,opt,name=disabled,proto3" json:"disabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetUserDisabledRequest) Reset() {
+	*x = SetUserDisabledRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetUserDisabledRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetUserDisabledRequest) ProtoMessage() {}
+
+func (x *SetUserDisabledRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetUserDisabledRequest.ProtoReflect.Descriptor instead.
+func (*SetUserDisabledRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *SetUserDisabledRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *SetUserDisabledRequest) GetDisabled() bool {
+	if x != nil {
+		return x.Disabled
+	}
+	return false
+}
+
+type SetUserDisabledResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	User            *UserDetail            `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	SessionsRevoked int32                  `protobuf:"varint,2,opt,name=sessions_revoked,json=sessionsRevoked,proto3" json:"sessions_revoked,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SetUserDisabledResponse) Reset() {
+	*x = SetUserDisabledResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetUserDisabledResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetUserDisabledResponse) ProtoMessage() {}
+
+func (x *SetUserDisabledResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetUserDisabledResponse.ProtoReflect.Descriptor instead.
+func (*SetUserDisabledResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *SetUserDisabledResponse) GetUser() *UserDetail {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *SetUserDisabledResponse) GetSessionsRevoked() int32 {
+	if x != nil {
+		return x.SessionsRevoked
+	}
+	return 0
+}
+
+type ListUserSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUserSessionsRequest) Reset() {
+	*x = ListUserSessionsRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUserSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUserSessionsRequest) ProtoMessage() {}
+
+func (x *ListUserSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUserSessionsRequest.ProtoReflect.Descriptor instead.
+func (*ListUserSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *ListUserSessionsRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type ListUserSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sessions      []*Session             `protobuf:"bytes,1,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUserSessionsResponse) Reset() {
+	*x = ListUserSessionsResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUserSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUserSessionsResponse) ProtoMessage() {}
+
+func (x *ListUserSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUserSessionsResponse.ProtoReflect.Descriptor instead.
+func (*ListUserSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *ListUserSessionsResponse) GetSessions() []*Session {
+	if x != nil {
+		return x.Sessions
+	}
+	return nil
+}
+
+type RevokeUserSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeUserSessionsRequest) Reset() {
+	*x = RevokeUserSessionsRequest{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeUserSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeUserSessionsRequest) ProtoMessage() {}
+
+func (x *RevokeUserSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeUserSessionsRequest.ProtoReflect.Descriptor instead.
+func (*RevokeUserSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *RevokeUserSessionsRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type RevokeUserSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revoked       int32                  `protobuf:"varint,1,opt,name=revoked,proto3" json:"revoked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeUserSessionsResponse) Reset() {
+	*x = RevokeUserSessionsResponse{}
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeUserSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeUserSessionsResponse) ProtoMessage() {}
+
+func (x *RevokeUserSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dashboard_auth_v1_auth_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeUserSessionsResponse.ProtoReflect.Descriptor instead.
+func (*RevokeUserSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_dashboard_auth_v1_auth_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *RevokeUserSessionsResponse) GetRevoked() int32 {
+	if x != nil {
+		return x.Revoked
+	}
+	return 0
+}
+
 var File_dashboard_auth_v1_auth_proto protoreflect.FileDescriptor
 
 const file_dashboard_auth_v1_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x1cdashboard/auth/v1/auth.proto\x12\x11dashboard.auth.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a.protoc-gen-openapiv2/options/annotations.proto\"r\n" +
+	"\x1cdashboard/auth/v1/auth.proto\x12\x11dashboard.auth.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a.protoc-gen-openapiv2/options/annotations.proto\"r\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x12\n" +
@@ -1360,7 +3093,115 @@ const file_dashboard_auth_v1_auth_proto_rawDesc = "" +
 	"\bfeatures\x18\x03 \x03(\tR\bfeatures\"o\n" +
 	"\x15SetUserAccessResponse\x12+\n" +
 	"\x04user\x18\x01 \x01(\v2\x17.dashboard.auth.v1.UserR\x04user\x12)\n" +
-	"\x10sessions_updated\x18\x02 \x01(\x05R\x0fsessionsUpdated2\xff\x12\n" +
+	"\x10sessions_updated\x18\x02 \x01(\x05R\x0fsessionsUpdated\"9\n" +
+	"\x1aStartMicrosoftLoginRequest\x12\x1b\n" +
+	"\treturn_to\x18\x01 \x01(\tR\breturnTo\"B\n" +
+	"\x1bStartMicrosoftLoginResponse\x12#\n" +
+	"\rauthorize_url\x18\x01 \x01(\tR\fauthorizeUrl\"I\n" +
+	"\x1dCompleteMicrosoftLoginRequest\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\"\xd3\x01\n" +
+	"\x1eCompleteMicrosoftLoginResponse\x12+\n" +
+	"\x04user\x18\x01 \x01(\v2\x17.dashboard.auth.v1.UserR\x04user\x124\n" +
+	"\asession\x18\x02 \x01(\v2\x1a.dashboard.auth.v1.SessionR\asession\x121\n" +
+	"\x06tokens\x18\x03 \x01(\v2\x19.dashboard.auth.v1.TokensR\x06tokens\x12\x1b\n" +
+	"\treturn_to\x18\x04 \x01(\tR\breturnTo\"\xc5\x01\n" +
+	"\bIdentity\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x14\n" +
+	"\x05email\x18\x03 \x01(\tR\x05email\x129\n" +
+	"\n" +
+	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12<\n" +
+	"\flast_used_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastUsedAt\"\x17\n" +
+	"\x15ListIdentitiesRequest\"U\n" +
+	"\x16ListIdentitiesResponse\x12;\n" +
+	"\n" +
+	"identities\x18\x01 \x03(\v2\x1b.dashboard.auth.v1.IdentityR\n" +
+	"identities\"'\n" +
+	"\x15DeleteIdentityRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\x18\n" +
+	"\x16DeleteIdentityResponse\"\xa6\x01\n" +
+	"\aPasskey\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x129\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12<\n" +
+	"\flast_used_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastUsedAt\"!\n" +
+	"\x1fBeginPasskeyRegistrationRequest\"U\n" +
+	" BeginPasskeyRegistrationResponse\x121\n" +
+	"\aoptions\x18\x01 \x01(\v2\x17.google.protobuf.StructR\aoptions\"o\n" +
+	" FinishPasskeyRegistrationRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x127\n" +
+	"\n" +
+	"credential\x18\x02 \x01(\v2\x17.google.protobuf.StructR\n" +
+	"credential\"Y\n" +
+	"!FinishPasskeyRegistrationResponse\x124\n" +
+	"\apasskey\x18\x01 \x01(\v2\x1a.dashboard.auth.v1.PasskeyR\apasskey\"\x1a\n" +
+	"\x18BeginPasskeyLoginRequest\"g\n" +
+	"\x19BeginPasskeyLoginResponse\x12\x17\n" +
+	"\aflow_id\x18\x01 \x01(\tR\x06flowId\x121\n" +
+	"\aoptions\x18\x02 \x01(\v2\x17.google.protobuf.StructR\aoptions\"m\n" +
+	"\x19FinishPasskeyLoginRequest\x12\x17\n" +
+	"\aflow_id\x18\x01 \x01(\tR\x06flowId\x127\n" +
+	"\n" +
+	"credential\x18\x02 \x01(\v2\x17.google.protobuf.StructR\n" +
+	"credential\"\xb2\x01\n" +
+	"\x1aFinishPasskeyLoginResponse\x12+\n" +
+	"\x04user\x18\x01 \x01(\v2\x17.dashboard.auth.v1.UserR\x04user\x124\n" +
+	"\asession\x18\x02 \x01(\v2\x1a.dashboard.auth.v1.SessionR\asession\x121\n" +
+	"\x06tokens\x18\x03 \x01(\v2\x19.dashboard.auth.v1.TokensR\x06tokens\"\x15\n" +
+	"\x13ListPasskeysRequest\"N\n" +
+	"\x14ListPasskeysResponse\x126\n" +
+	"\bpasskeys\x18\x01 \x03(\v2\x1a.dashboard.auth.v1.PasskeyR\bpasskeys\":\n" +
+	"\x14RenamePasskeyRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"M\n" +
+	"\x15RenamePasskeyResponse\x124\n" +
+	"\apasskey\x18\x01 \x01(\v2\x1a.dashboard.auth.v1.PasskeyR\apasskey\"&\n" +
+	"\x14DeletePasskeyRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\x17\n" +
+	"\x15DeletePasskeyResponse\"\xd0\x01\n" +
+	"\n" +
+	"UserDetail\x12+\n" +
+	"\x04user\x18\x01 \x01(\v2\x17.dashboard.auth.v1.UserR\x04user\x12\x1a\n" +
+	"\bdisabled\x18\x02 \x01(\bR\bdisabled\x129\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12>\n" +
+	"\rlast_login_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\vlastLoginAt\"Y\n" +
+	"\x10ListUsersRequest\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"\x8f\x01\n" +
+	"\x11ListUsersResponse\x123\n" +
+	"\x05users\x18\x01 \x03(\v2\x1d.dashboard.auth.v1.UserDetailR\x05users\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\")\n" +
+	"\x0eGetUserRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"\xc2\x01\n" +
+	"\x0fGetUserResponse\x121\n" +
+	"\x04user\x18\x01 \x01(\v2\x1d.dashboard.auth.v1.UserDetailR\x04user\x12#\n" +
+	"\rlive_sessions\x18\x02 \x01(\x05R\fliveSessions\x12\x1a\n" +
+	"\bpasskeys\x18\x03 \x01(\x05R\bpasskeys\x12;\n" +
+	"\n" +
+	"identities\x18\x04 \x03(\v2\x1b.dashboard.auth.v1.IdentityR\n" +
+	"identities\"M\n" +
+	"\x16SetUserDisabledRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1a\n" +
+	"\bdisabled\x18\x02 \x01(\bR\bdisabled\"w\n" +
+	"\x17SetUserDisabledResponse\x121\n" +
+	"\x04user\x18\x01 \x01(\v2\x1d.dashboard.auth.v1.UserDetailR\x04user\x12)\n" +
+	"\x10sessions_revoked\x18\x02 \x01(\x05R\x0fsessionsRevoked\"2\n" +
+	"\x17ListUserSessionsRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"R\n" +
+	"\x18ListUserSessionsResponse\x126\n" +
+	"\bsessions\x18\x01 \x03(\v2\x1a.dashboard.auth.v1.SessionR\bsessions\"4\n" +
+	"\x19RevokeUserSessionsRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"6\n" +
+	"\x1aRevokeUserSessionsResponse\x12\x18\n" +
+	"\arevoked\x18\x01 \x01(\x05R\arevoked2\xcd/\n" +
 	"\vAuthService\x12\x9c\x02\n" +
 	"\x05Login\x12\x1f.dashboard.auth.v1.LoginRequest\x1a .dashboard.auth.v1.LoginResponse\"\xcf\x01\x92A\xae\x01\n" +
 	"\x04auth\x12\x1fSign in with email and password\x1a\x84\x01Sets the access and refresh cookies. Wrong email and wrong password return the same error. 5 failures lock the email for 15 minutes.\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/v1/auth/login\x12\xb6\x02\n" +
@@ -1383,7 +3224,41 @@ const file_dashboard_auth_v1_auth_proto_rawDesc = "" +
 	"CreateUser\x12$.dashboard.auth.v1.CreateUserRequest\x1a%.dashboard.auth.v1.CreateUserResponse\"B\x92A\"\n" +
 	"\x04auth\x12\rCreate a user\x1a\vAdmin only.\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/v1/auth/users\x12\x85\x02\n" +
 	"\rSetUserAccess\x12'.dashboard.auth.v1.SetUserAccessRequest\x1a(.dashboard.auth.v1.SetUserAccessResponse\"\xa0\x01\x92Ao\n" +
-	"\x04auth\x12\x16Set roles and features\x1aOAdmin only. Updates every live session of that user and pushes session.changed.\x82\xd3\xe4\x93\x02(:\x01*\x1a#/api/v1/auth/users/{user_id}/accessB\xf0\x04\x92A\x99\x03\x12\xab\x02\n" +
+	"\x04auth\x12\x16Set roles and features\x1aOAdmin only. Updates every live session of that user and pushes session.changed.\x82\xd3\xe4\x93\x02(:\x01*\x1a#/api/v1/auth/users/{user_id}/access\x12\xfe\x01\n" +
+	"\x13StartMicrosoftLogin\x12-.dashboard.auth.v1.StartMicrosoftLoginRequest\x1a..dashboard.auth.v1.StartMicrosoftLoginResponse\"\x87\x01\x92A\x83\x01\n" +
+	"\x04auth\x12\x19Start a Microsoft sign in\x1a`Called by edge only. Returns the Microsoft authorize URL with state, nonce and a PKCE challenge.\x12\xc1\x02\n" +
+	"\x16CompleteMicrosoftLogin\x120.dashboard.auth.v1.CompleteMicrosoftLoginRequest\x1a1.dashboard.auth.v1.CompleteMicrosoftLoginResponse\"\xc1\x01\x92A\xbd\x01\n" +
+	"\x04auth\x12\x1aFinish a Microsoft sign in\x1a\x98\x01Called by edge only from the callback. Exchanges the code, checks the ID token and links the Microsoft account to the user with the same verified email.\x12\xb0\x01\n" +
+	"\x0eListIdentities\x12(.dashboard.auth.v1.ListIdentitiesRequest\x1a).dashboard.auth.v1.ListIdentitiesResponse\"I\x92A'\n" +
+	"\x04auth\x12\x1fList my linked sign in accounts\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/auth/identities\x12\xae\x01\n" +
+	"\x0eDeleteIdentity\x12(.dashboard.auth.v1.DeleteIdentityRequest\x1a).dashboard.auth.v1.DeleteIdentityResponse\"G\x92A \n" +
+	"\x04auth\x12\x18Unlink a sign in account\x82\xd3\xe4\x93\x02\x1e*\x1c/api/v1/auth/identities/{id}\x12\xb7\x02\n" +
+	"\x18BeginPasskeyRegistration\x122.dashboard.auth.v1.BeginPasskeyRegistrationRequest\x1a3.dashboard.auth.v1.BeginPasskeyRegistrationResponse\"\xb1\x01\x92A{\n" +
+	"\x04auth\x12\x16Start adding a passkey\x1a[Returns the options for navigator.credentials.create. The challenge is valid for 5 minutes.\x82\xd3\xe4\x93\x02-:\x01*\"(/api/v1/auth/passkeys/registration/begin\x12\x90\x02\n" +
+	"\x19FinishPasskeyRegistration\x123.dashboard.auth.v1.FinishPasskeyRegistrationRequest\x1a4.dashboard.auth.v1.FinishPasskeyRegistrationResponse\"\x87\x01\x92AP\n" +
+	"\x04auth\x12\x12Save a new passkey\x1a4Takes the PublicKeyCredential JSON from the browser.\x82\xd3\xe4\x93\x02.:\x01*\")/api/v1/auth/passkeys/registration/finish\x12\xa1\x02\n" +
+	"\x11BeginPasskeyLogin\x12+.dashboard.auth.v1.BeginPasskeyLoginRequest\x1a,.dashboard.auth.v1.BeginPasskeyLoginResponse\"\xb0\x01\x92A\x80\x01\n" +
+	"\x04auth\x12\x17Start a passkey sign in\x1a_Returns a flow id and the options for navigator.credentials.get with a discoverable credential.\x82\xd3\xe4\x93\x02&:\x01*\"!/api/v1/auth/passkeys/login/begin\x12\xf2\x01\n" +
+	"\x12FinishPasskeyLogin\x12,.dashboard.auth.v1.FinishPasskeyLoginRequest\x1a-.dashboard.auth.v1.FinishPasskeyLoginResponse\"\x7f\x92AO\n" +
+	"\x04auth\x12\x16Sign in with a passkey\x1a/Sets the access and refresh cookies like login.\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v1/auth/passkeys/login/finish\x12\x99\x01\n" +
+	"\fListPasskeys\x12&.dashboard.auth.v1.ListPasskeysRequest\x1a'.dashboard.auth.v1.ListPasskeysResponse\"8\x92A\x18\n" +
+	"\x04auth\x12\x10List my passkeys\x82\xd3\xe4\x93\x02\x17\x12\x15/api/v1/auth/passkeys\x12\xa4\x01\n" +
+	"\rRenamePasskey\x12'.dashboard.auth.v1.RenamePasskeyRequest\x1a(.dashboard.auth.v1.RenamePasskeyResponse\"@\x92A\x18\n" +
+	"\x04auth\x12\x10Rename a passkey\x82\xd3\xe4\x93\x02\x1f:\x01*2\x1a/api/v1/auth/passkeys/{id}\x12\xa1\x01\n" +
+	"\rDeletePasskey\x12'.dashboard.auth.v1.DeletePasskeyRequest\x1a(.dashboard.auth.v1.DeletePasskeyResponse\"=\x92A\x18\n" +
+	"\x04auth\x12\x10Delete a passkey\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v1/auth/passkeys/{id}\x12\xc4\x01\n" +
+	"\tListUsers\x12#.dashboard.auth.v1.ListUsersRequest\x1a$.dashboard.auth.v1.ListUsersResponse\"l\x92AO\n" +
+	"\x04auth\x12\n" +
+	"List users\x1a;Admin only. Search matches email or name; pages start at 1.\x82\xd3\xe4\x93\x02\x14\x12\x12/api/v1/auth/users\x12\x98\x01\n" +
+	"\aGetUser\x12!.dashboard.auth.v1.GetUserRequest\x1a\".dashboard.auth.v1.GetUserResponse\"F\x92A\x1f\n" +
+	"\x04auth\x12\n" +
+	"Get a user\x1a\vAdmin only.\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/auth/users/{user_id}\x12\x91\x02\n" +
+	"\x0fSetUserDisabled\x12).dashboard.auth.v1.SetUserDisabledRequest\x1a*.dashboard.auth.v1.SetUserDisabledResponse\"\xa6\x01\x92As\n" +
+	"\x04auth\x12\x18Disable or enable a user\x1aQAdmin only. Disabling signs the user out everywhere. You cannot disable yourself.\x82\xd3\xe4\x93\x02*:\x01*\x1a%/api/v1/auth/users/{user_id}/disabled\x12\x80\x02\n" +
+	"\x10ListUserSessions\x12*.dashboard.auth.v1.ListUserSessionsRequest\x1a+.dashboard.auth.v1.ListUserSessionsResponse\"\x92\x01\x92Ab\n" +
+	"\x04auth\x12\x1bList a user's live sessions\x1a=Admin only. Kick one with DELETE /api/v1/auth/sessions/{sid}.\x82\xd3\xe4\x93\x02'\x12%/api/v1/auth/users/{user_id}/sessions\x12\xdc\x01\n" +
+	"\x12RevokeUserSessions\x12,.dashboard.auth.v1.RevokeUserSessionsRequest\x1a-.dashboard.auth.v1.RevokeUserSessionsResponse\"i\x92A/\n" +
+	"\x04auth\x12\x1aSign a user out everywhere\x1a\vAdmin only.\x82\xd3\xe4\x93\x021:\x01*\",/api/v1/auth/users/{user_id}/sessions/revokeB\xf0\x04\x92A\x99\x03\x12\xab\x02\n" +
 	"\x0edashboard-auth\x12\x94\x02Auth routes, served by dashboard-edge on :8080 and translated to gRPC for dashboard-auth. The browser authenticates with the HttpOnly access and refresh cookies; an expired access token returns 401 with code E401-2, then the client calls /api/v1/auth/refresh once and retries.2\x02v1\x1a\x0elocalhost:8080*\x02\x01\x022\x10application/json:\x10application/jsonj1\n" +
 	"\x04auth\x12)Sign in, tokens, sessions and user access\n" +
 	"\x15com.dashboard.auth.v1B\tAuthProtoP\x01ZIgithub.com/ahmedbaig/dashboard-auth/proto/gen/go/dashboard/auth/v1;authv1\xa2\x02\x03DAX\xaa\x02\x11Dashboard.Auth.V1\xca\x02\x11Dashboard\\Auth\\V1\xe2\x02\x1dDashboard\\Auth\\V1\\GPBMetadata\xea\x02\x13Dashboard::Auth::V1b\x06proto3"
@@ -1400,39 +3275,75 @@ func file_dashboard_auth_v1_auth_proto_rawDescGZIP() []byte {
 	return file_dashboard_auth_v1_auth_proto_rawDescData
 }
 
-var file_dashboard_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_dashboard_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
 var file_dashboard_auth_v1_auth_proto_goTypes = []any{
-	(*User)(nil),                        // 0: dashboard.auth.v1.User
-	(*Session)(nil),                     // 1: dashboard.auth.v1.Session
-	(*PastSession)(nil),                 // 2: dashboard.auth.v1.PastSession
-	(*Tokens)(nil),                      // 3: dashboard.auth.v1.Tokens
-	(*LoginRequest)(nil),                // 4: dashboard.auth.v1.LoginRequest
-	(*LoginResponse)(nil),               // 5: dashboard.auth.v1.LoginResponse
-	(*RefreshRequest)(nil),              // 6: dashboard.auth.v1.RefreshRequest
-	(*RefreshResponse)(nil),             // 7: dashboard.auth.v1.RefreshResponse
-	(*LogoutRequest)(nil),               // 8: dashboard.auth.v1.LogoutRequest
-	(*LogoutResponse)(nil),              // 9: dashboard.auth.v1.LogoutResponse
-	(*GetSessionRequest)(nil),           // 10: dashboard.auth.v1.GetSessionRequest
-	(*GetSessionResponse)(nil),          // 11: dashboard.auth.v1.GetSessionResponse
-	(*ListSessionsRequest)(nil),         // 12: dashboard.auth.v1.ListSessionsRequest
-	(*ListSessionsResponse)(nil),        // 13: dashboard.auth.v1.ListSessionsResponse
-	(*RevokeSessionRequest)(nil),        // 14: dashboard.auth.v1.RevokeSessionRequest
-	(*RevokeSessionResponse)(nil),       // 15: dashboard.auth.v1.RevokeSessionResponse
-	(*RevokeOtherSessionsRequest)(nil),  // 16: dashboard.auth.v1.RevokeOtherSessionsRequest
-	(*RevokeOtherSessionsResponse)(nil), // 17: dashboard.auth.v1.RevokeOtherSessionsResponse
-	(*ChangePasswordRequest)(nil),       // 18: dashboard.auth.v1.ChangePasswordRequest
-	(*ChangePasswordResponse)(nil),      // 19: dashboard.auth.v1.ChangePasswordResponse
-	(*CreateUserRequest)(nil),           // 20: dashboard.auth.v1.CreateUserRequest
-	(*CreateUserResponse)(nil),          // 21: dashboard.auth.v1.CreateUserResponse
-	(*SetUserAccessRequest)(nil),        // 22: dashboard.auth.v1.SetUserAccessRequest
-	(*SetUserAccessResponse)(nil),       // 23: dashboard.auth.v1.SetUserAccessResponse
-	(*timestamppb.Timestamp)(nil),       // 24: google.protobuf.Timestamp
+	(*User)(nil),                              // 0: dashboard.auth.v1.User
+	(*Session)(nil),                           // 1: dashboard.auth.v1.Session
+	(*PastSession)(nil),                       // 2: dashboard.auth.v1.PastSession
+	(*Tokens)(nil),                            // 3: dashboard.auth.v1.Tokens
+	(*LoginRequest)(nil),                      // 4: dashboard.auth.v1.LoginRequest
+	(*LoginResponse)(nil),                     // 5: dashboard.auth.v1.LoginResponse
+	(*RefreshRequest)(nil),                    // 6: dashboard.auth.v1.RefreshRequest
+	(*RefreshResponse)(nil),                   // 7: dashboard.auth.v1.RefreshResponse
+	(*LogoutRequest)(nil),                     // 8: dashboard.auth.v1.LogoutRequest
+	(*LogoutResponse)(nil),                    // 9: dashboard.auth.v1.LogoutResponse
+	(*GetSessionRequest)(nil),                 // 10: dashboard.auth.v1.GetSessionRequest
+	(*GetSessionResponse)(nil),                // 11: dashboard.auth.v1.GetSessionResponse
+	(*ListSessionsRequest)(nil),               // 12: dashboard.auth.v1.ListSessionsRequest
+	(*ListSessionsResponse)(nil),              // 13: dashboard.auth.v1.ListSessionsResponse
+	(*RevokeSessionRequest)(nil),              // 14: dashboard.auth.v1.RevokeSessionRequest
+	(*RevokeSessionResponse)(nil),             // 15: dashboard.auth.v1.RevokeSessionResponse
+	(*RevokeOtherSessionsRequest)(nil),        // 16: dashboard.auth.v1.RevokeOtherSessionsRequest
+	(*RevokeOtherSessionsResponse)(nil),       // 17: dashboard.auth.v1.RevokeOtherSessionsResponse
+	(*ChangePasswordRequest)(nil),             // 18: dashboard.auth.v1.ChangePasswordRequest
+	(*ChangePasswordResponse)(nil),            // 19: dashboard.auth.v1.ChangePasswordResponse
+	(*CreateUserRequest)(nil),                 // 20: dashboard.auth.v1.CreateUserRequest
+	(*CreateUserResponse)(nil),                // 21: dashboard.auth.v1.CreateUserResponse
+	(*SetUserAccessRequest)(nil),              // 22: dashboard.auth.v1.SetUserAccessRequest
+	(*SetUserAccessResponse)(nil),             // 23: dashboard.auth.v1.SetUserAccessResponse
+	(*StartMicrosoftLoginRequest)(nil),        // 24: dashboard.auth.v1.StartMicrosoftLoginRequest
+	(*StartMicrosoftLoginResponse)(nil),       // 25: dashboard.auth.v1.StartMicrosoftLoginResponse
+	(*CompleteMicrosoftLoginRequest)(nil),     // 26: dashboard.auth.v1.CompleteMicrosoftLoginRequest
+	(*CompleteMicrosoftLoginResponse)(nil),    // 27: dashboard.auth.v1.CompleteMicrosoftLoginResponse
+	(*Identity)(nil),                          // 28: dashboard.auth.v1.Identity
+	(*ListIdentitiesRequest)(nil),             // 29: dashboard.auth.v1.ListIdentitiesRequest
+	(*ListIdentitiesResponse)(nil),            // 30: dashboard.auth.v1.ListIdentitiesResponse
+	(*DeleteIdentityRequest)(nil),             // 31: dashboard.auth.v1.DeleteIdentityRequest
+	(*DeleteIdentityResponse)(nil),            // 32: dashboard.auth.v1.DeleteIdentityResponse
+	(*Passkey)(nil),                           // 33: dashboard.auth.v1.Passkey
+	(*BeginPasskeyRegistrationRequest)(nil),   // 34: dashboard.auth.v1.BeginPasskeyRegistrationRequest
+	(*BeginPasskeyRegistrationResponse)(nil),  // 35: dashboard.auth.v1.BeginPasskeyRegistrationResponse
+	(*FinishPasskeyRegistrationRequest)(nil),  // 36: dashboard.auth.v1.FinishPasskeyRegistrationRequest
+	(*FinishPasskeyRegistrationResponse)(nil), // 37: dashboard.auth.v1.FinishPasskeyRegistrationResponse
+	(*BeginPasskeyLoginRequest)(nil),          // 38: dashboard.auth.v1.BeginPasskeyLoginRequest
+	(*BeginPasskeyLoginResponse)(nil),         // 39: dashboard.auth.v1.BeginPasskeyLoginResponse
+	(*FinishPasskeyLoginRequest)(nil),         // 40: dashboard.auth.v1.FinishPasskeyLoginRequest
+	(*FinishPasskeyLoginResponse)(nil),        // 41: dashboard.auth.v1.FinishPasskeyLoginResponse
+	(*ListPasskeysRequest)(nil),               // 42: dashboard.auth.v1.ListPasskeysRequest
+	(*ListPasskeysResponse)(nil),              // 43: dashboard.auth.v1.ListPasskeysResponse
+	(*RenamePasskeyRequest)(nil),              // 44: dashboard.auth.v1.RenamePasskeyRequest
+	(*RenamePasskeyResponse)(nil),             // 45: dashboard.auth.v1.RenamePasskeyResponse
+	(*DeletePasskeyRequest)(nil),              // 46: dashboard.auth.v1.DeletePasskeyRequest
+	(*DeletePasskeyResponse)(nil),             // 47: dashboard.auth.v1.DeletePasskeyResponse
+	(*UserDetail)(nil),                        // 48: dashboard.auth.v1.UserDetail
+	(*ListUsersRequest)(nil),                  // 49: dashboard.auth.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),                 // 50: dashboard.auth.v1.ListUsersResponse
+	(*GetUserRequest)(nil),                    // 51: dashboard.auth.v1.GetUserRequest
+	(*GetUserResponse)(nil),                   // 52: dashboard.auth.v1.GetUserResponse
+	(*SetUserDisabledRequest)(nil),            // 53: dashboard.auth.v1.SetUserDisabledRequest
+	(*SetUserDisabledResponse)(nil),           // 54: dashboard.auth.v1.SetUserDisabledResponse
+	(*ListUserSessionsRequest)(nil),           // 55: dashboard.auth.v1.ListUserSessionsRequest
+	(*ListUserSessionsResponse)(nil),          // 56: dashboard.auth.v1.ListUserSessionsResponse
+	(*RevokeUserSessionsRequest)(nil),         // 57: dashboard.auth.v1.RevokeUserSessionsRequest
+	(*RevokeUserSessionsResponse)(nil),        // 58: dashboard.auth.v1.RevokeUserSessionsResponse
+	(*timestamppb.Timestamp)(nil),             // 59: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                   // 60: google.protobuf.Struct
 }
 var file_dashboard_auth_v1_auth_proto_depIdxs = []int32{
-	24, // 0: dashboard.auth.v1.Session.created_at:type_name -> google.protobuf.Timestamp
-	24, // 1: dashboard.auth.v1.Session.last_seen_at:type_name -> google.protobuf.Timestamp
-	24, // 2: dashboard.auth.v1.PastSession.created_at:type_name -> google.protobuf.Timestamp
-	24, // 3: dashboard.auth.v1.PastSession.ended_at:type_name -> google.protobuf.Timestamp
+	59, // 0: dashboard.auth.v1.Session.created_at:type_name -> google.protobuf.Timestamp
+	59, // 1: dashboard.auth.v1.Session.last_seen_at:type_name -> google.protobuf.Timestamp
+	59, // 2: dashboard.auth.v1.PastSession.created_at:type_name -> google.protobuf.Timestamp
+	59, // 3: dashboard.auth.v1.PastSession.ended_at:type_name -> google.protobuf.Timestamp
 	0,  // 4: dashboard.auth.v1.LoginResponse.user:type_name -> dashboard.auth.v1.User
 	1,  // 5: dashboard.auth.v1.LoginResponse.session:type_name -> dashboard.auth.v1.Session
 	3,  // 6: dashboard.auth.v1.LoginResponse.tokens:type_name -> dashboard.auth.v1.Tokens
@@ -1444,31 +3355,89 @@ var file_dashboard_auth_v1_auth_proto_depIdxs = []int32{
 	2,  // 12: dashboard.auth.v1.ListSessionsResponse.history:type_name -> dashboard.auth.v1.PastSession
 	0,  // 13: dashboard.auth.v1.CreateUserResponse.user:type_name -> dashboard.auth.v1.User
 	0,  // 14: dashboard.auth.v1.SetUserAccessResponse.user:type_name -> dashboard.auth.v1.User
-	4,  // 15: dashboard.auth.v1.AuthService.Login:input_type -> dashboard.auth.v1.LoginRequest
-	6,  // 16: dashboard.auth.v1.AuthService.Refresh:input_type -> dashboard.auth.v1.RefreshRequest
-	8,  // 17: dashboard.auth.v1.AuthService.Logout:input_type -> dashboard.auth.v1.LogoutRequest
-	10, // 18: dashboard.auth.v1.AuthService.GetSession:input_type -> dashboard.auth.v1.GetSessionRequest
-	12, // 19: dashboard.auth.v1.AuthService.ListSessions:input_type -> dashboard.auth.v1.ListSessionsRequest
-	14, // 20: dashboard.auth.v1.AuthService.RevokeSession:input_type -> dashboard.auth.v1.RevokeSessionRequest
-	16, // 21: dashboard.auth.v1.AuthService.RevokeOtherSessions:input_type -> dashboard.auth.v1.RevokeOtherSessionsRequest
-	18, // 22: dashboard.auth.v1.AuthService.ChangePassword:input_type -> dashboard.auth.v1.ChangePasswordRequest
-	20, // 23: dashboard.auth.v1.AuthService.CreateUser:input_type -> dashboard.auth.v1.CreateUserRequest
-	22, // 24: dashboard.auth.v1.AuthService.SetUserAccess:input_type -> dashboard.auth.v1.SetUserAccessRequest
-	5,  // 25: dashboard.auth.v1.AuthService.Login:output_type -> dashboard.auth.v1.LoginResponse
-	7,  // 26: dashboard.auth.v1.AuthService.Refresh:output_type -> dashboard.auth.v1.RefreshResponse
-	9,  // 27: dashboard.auth.v1.AuthService.Logout:output_type -> dashboard.auth.v1.LogoutResponse
-	11, // 28: dashboard.auth.v1.AuthService.GetSession:output_type -> dashboard.auth.v1.GetSessionResponse
-	13, // 29: dashboard.auth.v1.AuthService.ListSessions:output_type -> dashboard.auth.v1.ListSessionsResponse
-	15, // 30: dashboard.auth.v1.AuthService.RevokeSession:output_type -> dashboard.auth.v1.RevokeSessionResponse
-	17, // 31: dashboard.auth.v1.AuthService.RevokeOtherSessions:output_type -> dashboard.auth.v1.RevokeOtherSessionsResponse
-	19, // 32: dashboard.auth.v1.AuthService.ChangePassword:output_type -> dashboard.auth.v1.ChangePasswordResponse
-	21, // 33: dashboard.auth.v1.AuthService.CreateUser:output_type -> dashboard.auth.v1.CreateUserResponse
-	23, // 34: dashboard.auth.v1.AuthService.SetUserAccess:output_type -> dashboard.auth.v1.SetUserAccessResponse
-	25, // [25:35] is the sub-list for method output_type
-	15, // [15:25] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	0,  // 15: dashboard.auth.v1.CompleteMicrosoftLoginResponse.user:type_name -> dashboard.auth.v1.User
+	1,  // 16: dashboard.auth.v1.CompleteMicrosoftLoginResponse.session:type_name -> dashboard.auth.v1.Session
+	3,  // 17: dashboard.auth.v1.CompleteMicrosoftLoginResponse.tokens:type_name -> dashboard.auth.v1.Tokens
+	59, // 18: dashboard.auth.v1.Identity.created_at:type_name -> google.protobuf.Timestamp
+	59, // 19: dashboard.auth.v1.Identity.last_used_at:type_name -> google.protobuf.Timestamp
+	28, // 20: dashboard.auth.v1.ListIdentitiesResponse.identities:type_name -> dashboard.auth.v1.Identity
+	59, // 21: dashboard.auth.v1.Passkey.created_at:type_name -> google.protobuf.Timestamp
+	59, // 22: dashboard.auth.v1.Passkey.last_used_at:type_name -> google.protobuf.Timestamp
+	60, // 23: dashboard.auth.v1.BeginPasskeyRegistrationResponse.options:type_name -> google.protobuf.Struct
+	60, // 24: dashboard.auth.v1.FinishPasskeyRegistrationRequest.credential:type_name -> google.protobuf.Struct
+	33, // 25: dashboard.auth.v1.FinishPasskeyRegistrationResponse.passkey:type_name -> dashboard.auth.v1.Passkey
+	60, // 26: dashboard.auth.v1.BeginPasskeyLoginResponse.options:type_name -> google.protobuf.Struct
+	60, // 27: dashboard.auth.v1.FinishPasskeyLoginRequest.credential:type_name -> google.protobuf.Struct
+	0,  // 28: dashboard.auth.v1.FinishPasskeyLoginResponse.user:type_name -> dashboard.auth.v1.User
+	1,  // 29: dashboard.auth.v1.FinishPasskeyLoginResponse.session:type_name -> dashboard.auth.v1.Session
+	3,  // 30: dashboard.auth.v1.FinishPasskeyLoginResponse.tokens:type_name -> dashboard.auth.v1.Tokens
+	33, // 31: dashboard.auth.v1.ListPasskeysResponse.passkeys:type_name -> dashboard.auth.v1.Passkey
+	33, // 32: dashboard.auth.v1.RenamePasskeyResponse.passkey:type_name -> dashboard.auth.v1.Passkey
+	0,  // 33: dashboard.auth.v1.UserDetail.user:type_name -> dashboard.auth.v1.User
+	59, // 34: dashboard.auth.v1.UserDetail.created_at:type_name -> google.protobuf.Timestamp
+	59, // 35: dashboard.auth.v1.UserDetail.last_login_at:type_name -> google.protobuf.Timestamp
+	48, // 36: dashboard.auth.v1.ListUsersResponse.users:type_name -> dashboard.auth.v1.UserDetail
+	48, // 37: dashboard.auth.v1.GetUserResponse.user:type_name -> dashboard.auth.v1.UserDetail
+	28, // 38: dashboard.auth.v1.GetUserResponse.identities:type_name -> dashboard.auth.v1.Identity
+	48, // 39: dashboard.auth.v1.SetUserDisabledResponse.user:type_name -> dashboard.auth.v1.UserDetail
+	1,  // 40: dashboard.auth.v1.ListUserSessionsResponse.sessions:type_name -> dashboard.auth.v1.Session
+	4,  // 41: dashboard.auth.v1.AuthService.Login:input_type -> dashboard.auth.v1.LoginRequest
+	6,  // 42: dashboard.auth.v1.AuthService.Refresh:input_type -> dashboard.auth.v1.RefreshRequest
+	8,  // 43: dashboard.auth.v1.AuthService.Logout:input_type -> dashboard.auth.v1.LogoutRequest
+	10, // 44: dashboard.auth.v1.AuthService.GetSession:input_type -> dashboard.auth.v1.GetSessionRequest
+	12, // 45: dashboard.auth.v1.AuthService.ListSessions:input_type -> dashboard.auth.v1.ListSessionsRequest
+	14, // 46: dashboard.auth.v1.AuthService.RevokeSession:input_type -> dashboard.auth.v1.RevokeSessionRequest
+	16, // 47: dashboard.auth.v1.AuthService.RevokeOtherSessions:input_type -> dashboard.auth.v1.RevokeOtherSessionsRequest
+	18, // 48: dashboard.auth.v1.AuthService.ChangePassword:input_type -> dashboard.auth.v1.ChangePasswordRequest
+	20, // 49: dashboard.auth.v1.AuthService.CreateUser:input_type -> dashboard.auth.v1.CreateUserRequest
+	22, // 50: dashboard.auth.v1.AuthService.SetUserAccess:input_type -> dashboard.auth.v1.SetUserAccessRequest
+	24, // 51: dashboard.auth.v1.AuthService.StartMicrosoftLogin:input_type -> dashboard.auth.v1.StartMicrosoftLoginRequest
+	26, // 52: dashboard.auth.v1.AuthService.CompleteMicrosoftLogin:input_type -> dashboard.auth.v1.CompleteMicrosoftLoginRequest
+	29, // 53: dashboard.auth.v1.AuthService.ListIdentities:input_type -> dashboard.auth.v1.ListIdentitiesRequest
+	31, // 54: dashboard.auth.v1.AuthService.DeleteIdentity:input_type -> dashboard.auth.v1.DeleteIdentityRequest
+	34, // 55: dashboard.auth.v1.AuthService.BeginPasskeyRegistration:input_type -> dashboard.auth.v1.BeginPasskeyRegistrationRequest
+	36, // 56: dashboard.auth.v1.AuthService.FinishPasskeyRegistration:input_type -> dashboard.auth.v1.FinishPasskeyRegistrationRequest
+	38, // 57: dashboard.auth.v1.AuthService.BeginPasskeyLogin:input_type -> dashboard.auth.v1.BeginPasskeyLoginRequest
+	40, // 58: dashboard.auth.v1.AuthService.FinishPasskeyLogin:input_type -> dashboard.auth.v1.FinishPasskeyLoginRequest
+	42, // 59: dashboard.auth.v1.AuthService.ListPasskeys:input_type -> dashboard.auth.v1.ListPasskeysRequest
+	44, // 60: dashboard.auth.v1.AuthService.RenamePasskey:input_type -> dashboard.auth.v1.RenamePasskeyRequest
+	46, // 61: dashboard.auth.v1.AuthService.DeletePasskey:input_type -> dashboard.auth.v1.DeletePasskeyRequest
+	49, // 62: dashboard.auth.v1.AuthService.ListUsers:input_type -> dashboard.auth.v1.ListUsersRequest
+	51, // 63: dashboard.auth.v1.AuthService.GetUser:input_type -> dashboard.auth.v1.GetUserRequest
+	53, // 64: dashboard.auth.v1.AuthService.SetUserDisabled:input_type -> dashboard.auth.v1.SetUserDisabledRequest
+	55, // 65: dashboard.auth.v1.AuthService.ListUserSessions:input_type -> dashboard.auth.v1.ListUserSessionsRequest
+	57, // 66: dashboard.auth.v1.AuthService.RevokeUserSessions:input_type -> dashboard.auth.v1.RevokeUserSessionsRequest
+	5,  // 67: dashboard.auth.v1.AuthService.Login:output_type -> dashboard.auth.v1.LoginResponse
+	7,  // 68: dashboard.auth.v1.AuthService.Refresh:output_type -> dashboard.auth.v1.RefreshResponse
+	9,  // 69: dashboard.auth.v1.AuthService.Logout:output_type -> dashboard.auth.v1.LogoutResponse
+	11, // 70: dashboard.auth.v1.AuthService.GetSession:output_type -> dashboard.auth.v1.GetSessionResponse
+	13, // 71: dashboard.auth.v1.AuthService.ListSessions:output_type -> dashboard.auth.v1.ListSessionsResponse
+	15, // 72: dashboard.auth.v1.AuthService.RevokeSession:output_type -> dashboard.auth.v1.RevokeSessionResponse
+	17, // 73: dashboard.auth.v1.AuthService.RevokeOtherSessions:output_type -> dashboard.auth.v1.RevokeOtherSessionsResponse
+	19, // 74: dashboard.auth.v1.AuthService.ChangePassword:output_type -> dashboard.auth.v1.ChangePasswordResponse
+	21, // 75: dashboard.auth.v1.AuthService.CreateUser:output_type -> dashboard.auth.v1.CreateUserResponse
+	23, // 76: dashboard.auth.v1.AuthService.SetUserAccess:output_type -> dashboard.auth.v1.SetUserAccessResponse
+	25, // 77: dashboard.auth.v1.AuthService.StartMicrosoftLogin:output_type -> dashboard.auth.v1.StartMicrosoftLoginResponse
+	27, // 78: dashboard.auth.v1.AuthService.CompleteMicrosoftLogin:output_type -> dashboard.auth.v1.CompleteMicrosoftLoginResponse
+	30, // 79: dashboard.auth.v1.AuthService.ListIdentities:output_type -> dashboard.auth.v1.ListIdentitiesResponse
+	32, // 80: dashboard.auth.v1.AuthService.DeleteIdentity:output_type -> dashboard.auth.v1.DeleteIdentityResponse
+	35, // 81: dashboard.auth.v1.AuthService.BeginPasskeyRegistration:output_type -> dashboard.auth.v1.BeginPasskeyRegistrationResponse
+	37, // 82: dashboard.auth.v1.AuthService.FinishPasskeyRegistration:output_type -> dashboard.auth.v1.FinishPasskeyRegistrationResponse
+	39, // 83: dashboard.auth.v1.AuthService.BeginPasskeyLogin:output_type -> dashboard.auth.v1.BeginPasskeyLoginResponse
+	41, // 84: dashboard.auth.v1.AuthService.FinishPasskeyLogin:output_type -> dashboard.auth.v1.FinishPasskeyLoginResponse
+	43, // 85: dashboard.auth.v1.AuthService.ListPasskeys:output_type -> dashboard.auth.v1.ListPasskeysResponse
+	45, // 86: dashboard.auth.v1.AuthService.RenamePasskey:output_type -> dashboard.auth.v1.RenamePasskeyResponse
+	47, // 87: dashboard.auth.v1.AuthService.DeletePasskey:output_type -> dashboard.auth.v1.DeletePasskeyResponse
+	50, // 88: dashboard.auth.v1.AuthService.ListUsers:output_type -> dashboard.auth.v1.ListUsersResponse
+	52, // 89: dashboard.auth.v1.AuthService.GetUser:output_type -> dashboard.auth.v1.GetUserResponse
+	54, // 90: dashboard.auth.v1.AuthService.SetUserDisabled:output_type -> dashboard.auth.v1.SetUserDisabledResponse
+	56, // 91: dashboard.auth.v1.AuthService.ListUserSessions:output_type -> dashboard.auth.v1.ListUserSessionsResponse
+	58, // 92: dashboard.auth.v1.AuthService.RevokeUserSessions:output_type -> dashboard.auth.v1.RevokeUserSessionsResponse
+	67, // [67:93] is the sub-list for method output_type
+	41, // [41:67] is the sub-list for method input_type
+	41, // [41:41] is the sub-list for extension type_name
+	41, // [41:41] is the sub-list for extension extendee
+	0,  // [0:41] is the sub-list for field type_name
 }
 
 func init() { file_dashboard_auth_v1_auth_proto_init() }
@@ -1482,7 +3451,7 @@ func file_dashboard_auth_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_dashboard_auth_v1_auth_proto_rawDesc), len(file_dashboard_auth_v1_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   59,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

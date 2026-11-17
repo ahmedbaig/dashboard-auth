@@ -18,5 +18,18 @@ func newServices(c config.Config, dbc *db.Client, rdb redis.UniversalClient, sto
 		AccessTTL:    a.AccessTTL.Std(),
 		RefreshGrace: a.RefreshGrace.Std(),
 	})
-	return Services{Auth: auth, Sessions: sessions, Users: users}, err
+	if err != nil {
+		return Services{}, err
+	}
+	p := c.Shared.Redis.Prefix
+	ms := a.Microsoft
+	microsoft := services.NewMicrosoftService(auth, users, rdb, services.MicrosoftOptions{
+		Enabled: ms.Enabled, ClientID: ms.ClientID, ClientSecret: ms.ClientSecret, RedirectURL: ms.RedirectURL,
+		Authority: ms.Authority, Issuer: ms.Issuer, Prefix: p,
+	})
+	pk := a.Passkeys
+	passkeys, err := services.NewPasskeysService(auth, users, rdb, dbc, services.PasskeyOptions{
+		Enabled: pk.Enabled, RPID: pk.RPID, RPName: pk.RPName, Origins: pk.Origins, Prefix: p,
+	})
+	return Services{Auth: auth, Sessions: sessions, Users: users, Microsoft: microsoft, Passkeys: passkeys}, err
 }

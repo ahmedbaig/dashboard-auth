@@ -130,3 +130,16 @@ func (s *SessionsService) UpdateUser(ctx context.Context, u types.User) (int, er
 	httpx.LoggerFrom(ctx).InfoContext(ctx, "live sessions updated", slog.Int64("targetUserId", u.ID), slog.Int("sessions", len(sids)))
 	return len(sids), nil
 }
+
+func (s *SessionsService) revokeAll(ctx context.Context, userID int64, reason string) (int, error) {
+	recs, err := s.store.List(ctx, userID)
+	if err != nil {
+		return 0, unavailable(err)
+	}
+	for i, r := range recs {
+		if err := s.store.Revoke(ctx, r, reason); err != nil {
+			return i, unavailable(err)
+		}
+	}
+	return len(recs), nil
+}

@@ -31,6 +31,8 @@ func Defaults() App {
 		Login:             Login{MaxFailures: 5, Lockout: cfg.Duration(15 * time.Minute)},
 		DBHandler:         DBHandler{Host: "127.0.0.1", Timeout: cfg.Duration(30 * time.Second)},
 		Jobs:              Jobs{CapabilitiesEvery: cfg.Duration(10 * time.Minute)},
+		Microsoft:         Microsoft{Authority: constants.MicrosoftAuthority, Issuer: constants.MicrosoftIssuer},
+		Passkeys:          Passkeys{RPName: "baig.home"},
 	}
 }
 

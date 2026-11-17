@@ -21,5 +21,21 @@
   "jobs": {
     "capabilitiesEvery": "10m"
   },
-  "httpApi": true
+  "httpApi": true,
+  "microsoft": {
+    "enabled": false,
+    "clientId": "change-me",
+    "clientSecret": "",
+    "redirectUrl": "http://localhost:8080/api/v1/auth/microsoft/callback"
+  },
+  "passkeys": {
+    "enabled": true,
+    "rpId": "localhost",
+    "rpName": "baig.home",
+    "origins": [
+      "http://localhost:5173",
+      "http://localhost:5181",
+      "http://localhost:8080"
+    ]
+  }
 }

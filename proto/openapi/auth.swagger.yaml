@@ -15,6 +15,42 @@ consumes:
 produces:
   - application/json
 paths:
+  /api/v1/auth/identities:
+    get:
+      summary: List my linked sign in accounts
+      operationId: AuthService_ListIdentities
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/ListIdentitiesResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      tags:
+        - auth
+  /api/v1/auth/identities/{id}:
+    delete:
+      summary: Unlink a sign in account
+      operationId: AuthService_DeleteIdentity
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/DeleteIdentityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - auth
   /api/v1/auth/login:
     post:
       summary: Sign in with email and password
@@ -57,6 +93,155 @@ paths:
           required: true
           schema:
             $ref: '#/definitions/LogoutRequest'
+      tags:
+        - auth
+  /api/v1/auth/passkeys:
+    get:
+      summary: List my passkeys
+      operationId: AuthService_ListPasskeys
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/ListPasskeysResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      tags:
+        - auth
+  /api/v1/auth/passkeys/login/begin:
+    post:
+      summary: Start a passkey sign in
+      description: Returns a flow id and the options for navigator.credentials.get with a discoverable credential.
+      operationId: AuthService_BeginPasskeyLogin
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/BeginPasskeyLoginResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/BeginPasskeyLoginRequest'
+      tags:
+        - auth
+  /api/v1/auth/passkeys/login/finish:
+    post:
+      summary: Sign in with a passkey
+      description: Sets the access and refresh cookies like login.
+      operationId: AuthService_FinishPasskeyLogin
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/FinishPasskeyLoginResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/FinishPasskeyLoginRequest'
+      tags:
+        - auth
+  /api/v1/auth/passkeys/registration/begin:
+    post:
+      summary: Start adding a passkey
+      description: Returns the options for navigator.credentials.create. The challenge is valid for 5 minutes.
+      operationId: AuthService_BeginPasskeyRegistration
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/BeginPasskeyRegistrationResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/BeginPasskeyRegistrationRequest'
+      tags:
+        - auth
+  /api/v1/auth/passkeys/registration/finish:
+    post:
+      summary: Save a new passkey
+      description: Takes the PublicKeyCredential JSON from the browser.
+      operationId: AuthService_FinishPasskeyRegistration
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/FinishPasskeyRegistrationResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/FinishPasskeyRegistrationRequest'
+      tags:
+        - auth
+  /api/v1/auth/passkeys/{id}:
+    delete:
+      summary: Delete a passkey
+      operationId: AuthService_DeletePasskey
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/DeletePasskeyResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - auth
+    patch:
+      summary: Rename a passkey
+      operationId: AuthService_RenamePasskey
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/RenamePasskeyResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/RenamePasskeyBody'
       tags:
         - auth
   /api/v1/auth/password:
@@ -163,6 +348,36 @@ paths:
       tags:
         - auth
   /api/v1/auth/users:
+    get:
+      summary: List users
+      description: Admin only. Search matches email or name; pages start at 1.
+      operationId: AuthService_ListUsers
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/ListUsersResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: query
+          in: query
+          required: false
+          type: string
+        - name: page
+          in: query
+          required: false
+          type: integer
+          format: int32
+        - name: pageSize
+          in: query
+          required: false
+          type: integer
+          format: int32
+      tags:
+        - auth
     post:
       summary: Create a user
       description: Admin only.
@@ -182,6 +397,28 @@ paths:
           required: true
           schema:
             $ref: '#/definitions/CreateUserRequest'
+      tags:
+        - auth
+  /api/v1/auth/users/{userId}:
+    get:
+      summary: Get a user
+      description: Admin only.
+      operationId: AuthService_GetUser
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/GetUserResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
       tags:
         - auth
   /api/v1/auth/users/{userId}/access:
@@ -211,6 +448,82 @@ paths:
             $ref: '#/definitions/SetUserAccessBody'
       tags:
         - auth
+  /api/v1/auth/users/{userId}/disabled:
+    put:
+      summary: Disable or enable a user
+      description: Admin only. Disabling signs the user out everywhere. You cannot disable yourself.
+      operationId: AuthService_SetUserDisabled
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/SetUserDisabledResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/SetUserDisabledBody'
+      tags:
+        - auth
+  /api/v1/auth/users/{userId}/sessions:
+    get:
+      summary: List a user's live sessions
+      description: Admin only. Kick one with DELETE /api/v1/auth/sessions/{sid}.
+      operationId: AuthService_ListUserSessions
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/ListUserSessionsResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - auth
+  /api/v1/auth/users/{userId}/sessions/revoke:
+    post:
+      summary: Sign a user out everywhere
+      description: Admin only.
+      operationId: AuthService_RevokeUserSessions
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/RevokeUserSessionsResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/Status'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/RevokeUserSessionsBody'
+      tags:
+        - auth
   /api/v1/session:
     get:
       summary: Current user and session
@@ -234,6 +547,22 @@ definitions:
       '@type':
         type: string
     additionalProperties: true
+  BeginPasskeyLoginRequest:
+    type: object
+  BeginPasskeyLoginResponse:
+    type: object
+    properties:
+      flowId:
+        type: string
+      options:
+        type: object
+  BeginPasskeyRegistrationRequest:
+    type: object
+  BeginPasskeyRegistrationResponse:
+    type: object
+    properties:
+      options:
+        type: object
   ChangePasswordRequest:
     type: object
     properties:
@@ -265,6 +594,38 @@ definitions:
     properties:
       user:
         $ref: '#/definitions/User'
+  DeleteIdentityResponse:
+    type: object
+  DeletePasskeyResponse:
+    type: object
+  FinishPasskeyLoginRequest:
+    type: object
+    properties:
+      flowId:
+        type: string
+      credential:
+        type: object
+  FinishPasskeyLoginResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/User'
+      session:
+        $ref: '#/definitions/Session'
+      tokens:
+        $ref: '#/definitions/Tokens'
+  FinishPasskeyRegistrationRequest:
+    type: object
+    properties:
+      name:
+        type: string
+      credential:
+        type: object
+  FinishPasskeyRegistrationResponse:
+    type: object
+    properties:
+      passkey:
+        $ref: '#/definitions/Passkey'
   GetSessionResponse:
     type: object
     properties:
@@ -272,6 +633,54 @@ definitions:
         $ref: '#/definitions/User'
       session:
         $ref: '#/definitions/Session'
+  GetUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/UserDetail'
+      liveSessions:
+        type: integer
+        format: int32
+      passkeys:
+        type: integer
+        format: int32
+      identities:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/Identity'
+  Identity:
+    type: object
+    properties:
+      id:
+        type: string
+        format: int64
+      provider:
+        type: string
+      email:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      lastUsedAt:
+        type: string
+        format: date-time
+  ListIdentitiesResponse:
+    type: object
+    properties:
+      identities:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/Identity'
+  ListPasskeysResponse:
+    type: object
+    properties:
+      passkeys:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/Passkey'
   ListSessionsResponse:
     type: object
     properties:
@@ -285,6 +694,31 @@ definitions:
         items:
           type: object
           $ref: '#/definitions/PastSession'
+  ListUserSessionsResponse:
+    type: object
+    properties:
+      sessions:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/Session'
+  ListUsersResponse:
+    type: object
+    properties:
+      users:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/UserDetail'
+      total:
+        type: string
+        format: int64
+      page:
+        type: integer
+        format: int32
+      pageSize:
+        type: integer
+        format: int32
   LoginRequest:
     type: object
     properties:
@@ -305,6 +739,37 @@ definitions:
     type: object
   LogoutResponse:
     type: object
+  NullValue:
+    type: string
+    enum:
+      - NULL_VALUE
+    default: NULL_VALUE
+    description: |-
+      Represents a JSON `null`.
+
+      `NullValue` is a sentinel, using an enum with only one value to represent
+      the null value for the `Value` type union.
+
+      A field of type `NullValue` with any value other than `0` is considered
+      invalid. Most ProtoJSON serializers will emit a `Value` with a `null_value`
+      set as a JSON `null` regardless of the integer value, and so will round trip
+      to a `0` value.
+
+       - NULL_VALUE: Null value.
+  Passkey:
+    type: object
+    properties:
+      id:
+        type: string
+        format: int64
+      name:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      lastUsedAt:
+        type: string
+        format: date-time
   PastSession:
     type: object
     properties:
@@ -334,6 +799,16 @@ definitions:
         $ref: '#/definitions/User'
       tokens:
         $ref: '#/definitions/Tokens'
+  RenamePasskeyBody:
+    type: object
+    properties:
+      name:
+        type: string
+  RenamePasskeyResponse:
+    type: object
+    properties:
+      passkey:
+        $ref: '#/definitions/Passkey'
   RevokeOtherSessionsRequest:
     type: object
   RevokeOtherSessionsResponse:
@@ -344,6 +819,14 @@ definitions:
         format: int32
   RevokeSessionResponse:
     type: object
+  RevokeUserSessionsBody:
+    type: object
+  RevokeUserSessionsResponse:
+    type: object
+    properties:
+      revoked:
+        type: integer
+        format: int32
   Session:
     type: object
     properties:
@@ -380,6 +863,19 @@ definitions:
       user:
         $ref: '#/definitions/User'
       sessionsUpdated:
+        type: integer
+        format: int32
+  SetUserDisabledBody:
+    type: object
+    properties:
+      disabled:
+        type: boolean
+  SetUserDisabledResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/UserDetail'
+      sessionsRevoked:
         type: integer
         format: int32
   Status:
@@ -426,3 +922,16 @@ definitions:
         type: array
         items:
           type: string
+  UserDetail:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/User'
+      disabled:
+        type: boolean
+      createdAt:
+        type: string
+        format: date-time
+      lastLoginAt:
+        type: string
+        format: date-time

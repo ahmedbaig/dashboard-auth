@@ -29,5 +29,21 @@
   "messenger": {
     "http": 8083,
     "grpc": 9083
+  },
+  "core": {
+    "http": 8084,
+    "grpc": 9084
+  },
+  "entertainment": {
+    "http": 8085,
+    "grpc": 9085
+  },
+  "management": {
+    "http": 8086,
+    "grpc": 9086
+  },
+  "information": {
+    "http": 8082,
+    "grpc": 9082
   }
 }

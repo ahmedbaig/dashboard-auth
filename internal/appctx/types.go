@@ -36,7 +36,9 @@ type Keys struct {
 }
 
 type Services struct {
-	Auth     *services.AuthService
-	Sessions *services.SessionsService
-	Users    *services.UsersService
+	Auth      *services.AuthService
+	Sessions  *services.SessionsService
+	Users     *services.UsersService
+	Microsoft *services.MicrosoftService
+	Passkeys  *services.PasskeysService
 }

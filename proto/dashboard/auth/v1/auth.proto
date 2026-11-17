@@ -3,6 +3,7 @@ syntax = "proto3";
 package dashboard.auth.v1;
 
 import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
@@ -132,6 +133,178 @@ service AuthService {
       tags: "auth"
     };
   }
+  rpc StartMicrosoftLogin(StartMicrosoftLoginRequest) returns (StartMicrosoftLoginResponse) {
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Start a Microsoft sign in"
+      description: "Called by edge only. Returns the Microsoft authorize URL with state, nonce and a PKCE challenge."
+      tags: "auth"
+    };
+  }
+
+  rpc CompleteMicrosoftLogin(CompleteMicrosoftLoginRequest) returns (CompleteMicrosoftLoginResponse) {
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Finish a Microsoft sign in"
+      description: "Called by edge only from the callback. Exchanges the code, checks the ID token and links the Microsoft account to the user with the same verified email."
+      tags: "auth"
+    };
+  }
+
+  rpc ListIdentities(ListIdentitiesRequest) returns (ListIdentitiesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/identities"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List my linked sign in accounts"
+      tags: "auth"
+    };
+  }
+
+  rpc DeleteIdentity(DeleteIdentityRequest) returns (DeleteIdentityResponse) {
+    option (google.api.http) = {
+      delete: "/api/v1/auth/identities/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Unlink a sign in account"
+      tags: "auth"
+    };
+  }
+
+  rpc BeginPasskeyRegistration(BeginPasskeyRegistrationRequest) returns (BeginPasskeyRegistrationResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/passkeys/registration/begin"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Start adding a passkey"
+      description: "Returns the options for navigator.credentials.create. The challenge is valid for 5 minutes."
+      tags: "auth"
+    };
+  }
+
+  rpc FinishPasskeyRegistration(FinishPasskeyRegistrationRequest) returns (FinishPasskeyRegistrationResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/passkeys/registration/finish"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Save a new passkey"
+      description: "Takes the PublicKeyCredential JSON from the browser."
+      tags: "auth"
+    };
+  }
+
+  rpc BeginPasskeyLogin(BeginPasskeyLoginRequest) returns (BeginPasskeyLoginResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/passkeys/login/begin"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Start a passkey sign in"
+      description: "Returns a flow id and the options for navigator.credentials.get with a discoverable credential."
+      tags: "auth"
+    };
+  }
+
+  rpc FinishPasskeyLogin(FinishPasskeyLoginRequest) returns (FinishPasskeyLoginResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/passkeys/login/finish"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Sign in with a passkey"
+      description: "Sets the access and refresh cookies like login."
+      tags: "auth"
+    };
+  }
+
+  rpc ListPasskeys(ListPasskeysRequest) returns (ListPasskeysResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/passkeys"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List my passkeys"
+      tags: "auth"
+    };
+  }
+
+  rpc RenamePasskey(RenamePasskeyRequest) returns (RenamePasskeyResponse) {
+    option (google.api.http) = {
+      patch: "/api/v1/auth/passkeys/{id}"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Rename a passkey"
+      tags: "auth"
+    };
+  }
+
+  rpc DeletePasskey(DeletePasskeyRequest) returns (DeletePasskeyResponse) {
+    option (google.api.http) = {
+      delete: "/api/v1/auth/passkeys/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Delete a passkey"
+      tags: "auth"
+    };
+  }
+
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/users"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List users"
+      description: "Admin only. Search matches email or name; pages start at 1."
+      tags: "auth"
+    };
+  }
+
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/users/{user_id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get a user"
+      description: "Admin only."
+      tags: "auth"
+    };
+  }
+
+  rpc SetUserDisabled(SetUserDisabledRequest) returns (SetUserDisabledResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/auth/users/{user_id}/disabled"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Disable or enable a user"
+      description: "Admin only. Disabling signs the user out everywhere. You cannot disable yourself."
+      tags: "auth"
+    };
+  }
+
+  rpc ListUserSessions(ListUserSessionsRequest) returns (ListUserSessionsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/users/{user_id}/sessions"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List a user's live sessions"
+      description: "Admin only. Kick one with DELETE /api/v1/auth/sessions/{sid}."
+      tags: "auth"
+    };
+  }
+
+  rpc RevokeUserSessions(RevokeUserSessionsRequest) returns (RevokeUserSessionsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/users/{user_id}/sessions/revoke"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Sign a user out everywhere"
+      description: "Admin only."
+      tags: "auth"
+    };
+  }
+
 }
 
 message User {
@@ -246,4 +419,162 @@ message SetUserAccessRequest {
 message SetUserAccessResponse {
   User user = 1;
   int32 sessions_updated = 2;
+}
+
+message StartMicrosoftLoginRequest {
+  string return_to = 1;
+}
+
+message StartMicrosoftLoginResponse {
+  string authorize_url = 1;
+}
+
+message CompleteMicrosoftLoginRequest {
+  string code = 1;
+  string state = 2;
+}
+
+message CompleteMicrosoftLoginResponse {
+  User user = 1;
+  Session session = 2;
+  Tokens tokens = 3;
+  string return_to = 4;
+}
+
+message Identity {
+  int64 id = 1;
+  string provider = 2;
+  string email = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp last_used_at = 5;
+}
+
+message ListIdentitiesRequest {}
+
+message ListIdentitiesResponse {
+  repeated Identity identities = 1;
+}
+
+message DeleteIdentityRequest {
+  int64 id = 1;
+}
+
+message DeleteIdentityResponse {}
+
+message Passkey {
+  int64 id = 1;
+  string name = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp last_used_at = 4;
+}
+
+message BeginPasskeyRegistrationRequest {}
+
+message BeginPasskeyRegistrationResponse {
+  google.protobuf.Struct options = 1;
+}
+
+message FinishPasskeyRegistrationRequest {
+  string name = 1;
+  google.protobuf.Struct credential = 2;
+}
+
+message FinishPasskeyRegistrationResponse {
+  Passkey passkey = 1;
+}
+
+message BeginPasskeyLoginRequest {}
+
+message BeginPasskeyLoginResponse {
+  string flow_id = 1;
+  google.protobuf.Struct options = 2;
+}
+
+message FinishPasskeyLoginRequest {
+  string flow_id = 1;
+  google.protobuf.Struct credential = 2;
+}
+
+message FinishPasskeyLoginResponse {
+  User user = 1;
+  Session session = 2;
+  Tokens tokens = 3;
+}
+
+message ListPasskeysRequest {}
+
+message ListPasskeysResponse {
+  repeated Passkey passkeys = 1;
+}
+
+message RenamePasskeyRequest {
+  int64 id = 1;
+  string name = 2;
+}
+
+message RenamePasskeyResponse {
+  Passkey passkey = 1;
+}
+
+message DeletePasskeyRequest {
+  int64 id = 1;
+}
+
+message DeletePasskeyResponse {}
+
+message UserDetail {
+  User user = 1;
+  bool disabled = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp last_login_at = 4;
+}
+
+message ListUsersRequest {
+  string query = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message ListUsersResponse {
+  repeated UserDetail users = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetUserRequest {
+  int64 user_id = 1;
+}
+
+message GetUserResponse {
+  UserDetail user = 1;
+  int32 live_sessions = 2;
+  int32 passkeys = 3;
+  repeated Identity identities = 4;
+}
+
+message SetUserDisabledRequest {
+  int64 user_id = 1;
+  bool disabled = 2;
+}
+
+message SetUserDisabledResponse {
+  UserDetail user = 1;
+  int32 sessions_revoked = 2;
+}
+
+message ListUserSessionsRequest {
+  int64 user_id = 1;
+}
+
+message ListUserSessionsResponse {
+  repeated Session sessions = 1;
+}
+
+message RevokeUserSessionsRequest {
+  int64 user_id = 1;
+}
+
+message RevokeUserSessionsResponse {
+  int32 revoked = 1;
 }

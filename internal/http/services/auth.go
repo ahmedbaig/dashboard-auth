@@ -101,7 +101,14 @@ func (s *AuthService) Login(ctx context.Context, in api.LoginRequest, client ses
 		return api.LoginResponse{}, errDisabled
 	}
 	_ = s.lockout.Clear(ctx, email)
+	return s.start(ctx, acc, client, constants.MethodPassword)
+}
 
+func (s *AuthService) start(ctx context.Context, acc Account, client session.Client, method string) (api.LoginResponse, error) {
+	if acc.Disabled {
+		httpx.LoggerFrom(ctx).WarnContext(ctx, "login refused, account disabled", slog.Int64("targetUserId", acc.User.ID), slog.String("method", method))
+		return api.LoginResponse{}, errDisabled
+	}
 	device, browser := describeAgent(client.UserAgent)
 	now := s.now()
 	sid := session.NewSID()
@@ -122,7 +129,7 @@ func (s *AuthService) Login(ctx context.Context, in api.LoginRequest, client ses
 	if err != nil {
 		return api.LoginResponse{}, err
 	}
-	httpx.LoggerFrom(ctx).InfoContext(ctx, "login", slog.String("device", device), slog.String("browser", browser))
+	httpx.LoggerFrom(ctx).InfoContext(ctx, "login", slog.String("method", method), slog.String("device", device), slog.String("browser", browser))
 	return api.LoginResponse{User: acc.User, Session: toSession(rec, sid), Tokens: s.tokens(t)}, nil
 }
 

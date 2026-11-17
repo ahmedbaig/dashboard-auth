@@ -21,7 +21,7 @@ func New(ctx *appctx.Context) *Server {
 		Reflection:    ctx.Config.App.Reflection(),
 		Extra:         principal.ServerOptions(ctx.Keys.Edge),
 	})
-	authv1.RegisterAuthServiceServer(srv, NewAuth(ctx.Services.Auth, ctx.Services.Sessions, ctx.Services.Users))
+	authv1.RegisterAuthServiceServer(srv, NewAuth(ctx.Services))
 	srv.MarkServing(authv1.AuthService_ServiceDesc.ServiceName)
 	return &Server{srv: srv, addr: ctx.Config.GRPCAddr(), log: ctx.Log}
 }

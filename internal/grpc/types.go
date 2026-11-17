@@ -11,9 +11,11 @@ import (
 
 type Auth struct {
 	authv1.UnimplementedAuthServiceServer
-	auth     *services.AuthService
-	sessions *services.SessionsService
-	users    *services.UsersService
+	auth      *services.AuthService
+	sessions  *services.SessionsService
+	users     *services.UsersService
+	microsoft *services.MicrosoftService
+	passkeys  *services.PasskeysService
 }
 
 type Server struct {
