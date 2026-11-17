@@ -141,6 +141,9 @@ func (s *UsersService) RevokeSessions(ctx context.Context, userID int64) (api.Re
 }
 
 func (s *UsersService) BootstrapOpen(ctx context.Context) (bool, error) {
+	if !s.o.Bootstrap {
+		return false, nil
+	}
 	n, err := s.roles.Count(ctx, db.W().Eq(rf.Role, api.RoleAdmin))
 	if err != nil {
 		return false, upstream(err)

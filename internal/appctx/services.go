@@ -12,7 +12,7 @@ import (
 func newServices(c config.Config, dbc *db.Client, rdb redis.UniversalClient, store *session.Store, signer *tokens.Signer) (Services, error) {
 	a := c.App
 	sessions := services.NewSessionsService(store)
-	users := services.NewUsersService(dbc, sessions, services.UsersOptions{MinPasswordLength: a.MinPasswordLength})
+	users := services.NewUsersService(dbc, sessions, services.UsersOptions{MinPasswordLength: a.MinPasswordLength, Bootstrap: a.Bootstrap})
 	lockout := session.NewLockout(rdb, c.Shared.Redis.Prefix, a.Login.MaxFailures, a.Login.Lockout.Std())
 	auth, err := services.NewAuthService(users, store, lockout, signer, services.AuthOptions{
 		AccessTTL:    a.AccessTTL.Std(),

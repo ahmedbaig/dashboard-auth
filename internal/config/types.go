@@ -79,6 +79,7 @@ type App struct {
 	DBHandler         DBHandler    `json:"dbHandler"`
 	Jobs              Jobs         `json:"jobs"`
 	HTTPAPI           bool         `json:"httpApi"`
+	Bootstrap         bool         `json:"bootstrap"`
 	Microsoft         Microsoft    `json:"microsoft"`
 	Passkeys          Passkeys     `json:"passkeys"`
 }

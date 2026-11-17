@@ -97,7 +97,7 @@ Spec: `proto/openapi/auth.swagger.yaml`, also in the Postman workspace "baig.hom
 
 ## Users
 
-New users only come from the admin API. The first admin goes through the same API using a bootstrap window: while no user holds the `admin` role, `CreateUser` and `SetUserAccess` are allowed without an admin session, but only from loopback (edge forwards the client IP as `x-client-ip`). Each bootstrap call is logged at warn. As soon as one admin exists the window closes and both calls need `admin` again.
+New users only come from the admin API. The first admin goes through the same API using a bootstrap window: while no user holds the `admin` role, `CreateUser` and `SetUserAccess` are allowed without an admin session, but only from loopback (edge forwards the client IP as `x-client-ip`). Each bootstrap call is logged at warn. As soon as one admin exists the window closes and both calls need `admin` again. The window only exists while `bootstrap` is `true` in `dashboard-auth.json` (default `false`); set it back to `false` after creating the first admin.
 
 ```sh
 H='-H content-type:application/json -H X-Dashboard-Request:1'

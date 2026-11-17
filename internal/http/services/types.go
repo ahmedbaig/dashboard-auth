@@ -58,6 +58,7 @@ type Account struct {
 type UsersOptions struct {
 	MinPasswordLength int
 	Argon2            Argon2
+	Bootstrap         bool
 }
 
 type UsersService struct {
