@@ -6,10 +6,6 @@
     "http": 8081,
     "grpc": 9081
   },
-  "weather": {
-    "http": 8082,
-    "grpc": 9082
-  },
   "dbHandler": {
     "http": 8090,
     "grpc": 9090
